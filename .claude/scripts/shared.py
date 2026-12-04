@@ -26,16 +26,22 @@ DAILY_LOG_HEADER = "# Daily Log: {date}\n\n"
 
 
 def now() -> datetime:
-    """Local time. DEMO_NOW=YYYY-MM-DDTHH:MM pins the clock for tests and rehearsals."""
-    pinned = os.environ.get("DEMO_NOW")
-    if pinned:
-        return datetime.fromisoformat(pinned)
+    """Local time. For tests and rehearsals, DEMO_NOW pins the clock:
+    DEMO_NOW=YYYY-MM-DDTHH:MM pins date and time; DEMO_NOW=YYYY-MM-DD pins only the date
+    and keeps the real time of day."""
     try:
         from zoneinfo import ZoneInfo
 
-        return datetime.now(ZoneInfo(TZ_NAME)).replace(tzinfo=None)
+        real = datetime.now(ZoneInfo(TZ_NAME)).replace(tzinfo=None)
     except Exception:
-        return datetime.now()
+        real = datetime.now()
+    pinned = os.environ.get("DEMO_NOW")
+    if pinned:
+        if "T" in pinned:
+            return datetime.fromisoformat(pinned)
+        d = datetime.fromisoformat(pinned)
+        return real.replace(year=d.year, month=d.month, day=d.day)
+    return real
 
 
 def today_str() -> str:
