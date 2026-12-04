@@ -63,7 +63,7 @@ Every fact in `Memory/` is one of two kinds:
 The working directory is always the repo root. Run each command on its own, exactly as written here: no `cd` prefix, no `&&` chains, no shell variables or loops. Use the Read, Grep and Glob tools to look at files instead of `cat`, `sed` or `grep`, and the Edit and Write tools to change them. Reach email, calendar, tasks and Slack only through `query.py`; never read `.claude/data/` directly.
 
 - `query.py all` is for check-ins. For a quick question about one thing, use the narrow command (`gmail unread`, `gmail thread <id>`, `calendar upcoming`, `tasks`).
-- Never launch a browser (Chrome, Edge, anything) from the shell. To check an HTML page, read the file, or open it in the app's preview panel.
+- Never launch a web browser from the shell. To check an HTML page, read the file, or open it in the app's preview panel.
 - Never write absolute paths (`C:/Users/...`) into vault files or pages. Link notes vault-relative: `[[page]]`, a relative path, or `obsidian://open?vault=demo-second-brain&file=<path relative to the repo root>`.
 
 ```bash
