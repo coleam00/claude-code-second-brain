@@ -1,0 +1,14 @@
+{
+  "gmail": {
+    "backend": "fixture"
+  },
+  "calendar": {
+    "backend": "fixture"
+  },
+  "tasks": {
+    "backend": "fixture"
+  },
+  "slack": {
+    "backend": "fixture"
+  }
+}

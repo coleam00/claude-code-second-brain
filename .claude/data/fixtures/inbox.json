@@ -1,0 +1,117 @@
+{
+  "messages": [
+    {
+      "id": "m-elena-1204",
+      "thread_id": "t-elena-1204",
+      "from": "Elena (Northwind Labs)",
+      "subject": "Moving the workshop dates?",
+      "date": "2026-12-04T07:52:00",
+      "unread": false,
+      "snippet": "Our CTO can't make Dec 9-10 and really wants to be there. Could we move to Tue Dec 15 - Wed Dec 16, same hours?",
+      "body": "Hi Cole,\n\nSorry for the late change. Our CTO can't make Wed Dec 9 - Thu Dec 10 and really wants to be in the room for day 2. Could we move to Tue Dec 15 - Wed Dec 16, same hours (9-1 Central)? Everything else stays the same.\n\nElena"
+    },
+    {
+      "id": "m-cole-1204",
+      "thread_id": "t-elena-1204",
+      "from": "Cole",
+      "subject": "Re: Moving the workshop dates?",
+      "date": "2026-12-04T10:05:00",
+      "unread": false,
+      "snippet": "Yes, Tue 12/15 - Wed 12/16 works, same hours.",
+      "body": "Hi Elena,\n\nNo problem! Tue 12/15 - Wed 12/16, 9-1 Central works. Send the new invite whenever you're ready.\n\nThanks,\nCole"
+    },
+    {
+      "id": "m-gcal-1204",
+      "thread_id": "t-gcal-1204",
+      "from": "Google Calendar",
+      "subject": "Updated invitation: Northwind Labs agentic engineering workshop (Tue Dec 15 - Wed Dec 16)",
+      "date": "2026-12-04T10:40:00",
+      "unread": true,
+      "automated": true,
+      "snippet": "Elena has updated this event: now Tue Dec 15 - Wed Dec 16, 9:00am - 1:00pm (Central).",
+      "body": "This event has been changed. Northwind Labs agentic engineering workshop. When: Tue Dec 15 - Wed Dec 16, 9:00am - 1:00pm Central."
+    },
+    {
+      "id": "m-aisha-1204",
+      "thread_id": "t-aisha-1204",
+      "from": "Aisha (member)",
+      "subject": "Holdout tests question from today's workshop",
+      "date": "2026-12-04T15:30:00",
+      "unread": true,
+      "snippet": "Do you write holdout tests before the agent starts, or after the first PR?",
+      "body": "Hi Cole, loved today's workshop! Quick question on holdout tests: do you write them before the agent starts, or after the first PR? I keep ending up with tests that just mirror what the agent built. Thanks, Aisha"
+    },
+    {
+      "id": "m-theo-1205",
+      "thread_id": "t-theo-1205",
+      "from": "Theo",
+      "subject": "v0.18 release notes draft",
+      "date": "2026-12-05T07:40:00",
+      "unread": true,
+      "snippet": "Draft attached. Can you review before we tag Monday? The console installer is a maybe.",
+      "body": "Hey Cole,\n\nRelease notes draft for v0.18 attached. Two headline items: cold setup is faster, and a stage with nothing to do now says so instead of failing. Can you review before we tag Monday? Nico's console installer is a maybe for this release.\n\nTheo"
+    },
+    {
+      "id": "m-marcus-1205",
+      "thread_id": "t-marcus-1205",
+      "from": "Marcus (Harbor Analytics)",
+      "subject": "Thursday's follow-up call",
+      "date": "2026-12-05T10:05:00",
+      "unread": true,
+      "snippet": "Could you send an agenda by Wednesday? And can our lead developer, Ana, join this time?",
+      "body": "Hi Cole,\n\nTwo things before Thursday's call (12/10, 2pm):\n1. Could you send an agenda by Wednesday? We'd like most of the time on holdout tests for our pipeline service, and some on who should review agent PRs.\n2. Can our lead developer, Ana, join this time?\n\nThanks,\nMarcus"
+    },
+    {
+      "id": "m-lucas-1205",
+      "thread_id": "t-lucas-1205",
+      "from": "Lucas (member)",
+      "subject": "Can't access the code org",
+      "date": "2026-12-05T13:12:00",
+      "unread": true,
+      "snippet": "I joined last week but I still can't see the private code repos.",
+      "body": "Hey Cole, I joined last week but I still can't see the private code repos. Is there something I need to do? Lucas"
+    },
+    {
+      "id": "m-elena-1205",
+      "thread_id": "t-elena-1205",
+      "from": "Elena (Northwind Labs)",
+      "subject": "Attendee list + repo access",
+      "date": "2026-12-05T16:20:00",
+      "unread": true,
+      "snippet": "Attendee list attached (24). You now have read access to the shipping-rates repo. Can our leads see the exercise repo by Thu Dec 10?",
+      "body": "Hi Cole,\n\nAttendee list attached, 24 people across the two breakout rooms. You should now have read access to the shipping-rates service repo.\n\nTwo questions:\n1. Can our four leads see the exercise repo by Thu Dec 10, so they can try it before the workshop?\n2. Should people install anything ahead of time?\n\nElena"
+    },
+    {
+      "id": "m-digest-1205",
+      "thread_id": "t-digest-1205",
+      "from": "Community platform",
+      "subject": "Your weekly community digest",
+      "date": "2026-12-05T18:00:00",
+      "unread": true,
+      "automated": true,
+      "snippet": "42 new posts, 3 new members this week.",
+      "body": "Weekly digest: 42 new posts, 3 new members."
+    },
+    {
+      "id": "m-priya-1205",
+      "thread_id": "t-priya-1205",
+      "from": "Priya",
+      "subject": "Run of show for the 11th?",
+      "date": "2026-12-05T18:30:00",
+      "unread": true,
+      "snippet": "Is it still about 60 minutes from me then Q&A? Should I plan a live demo?",
+      "body": "Hi Cole,\n\nGetting my slides together for the 11th. Is it still about 60 minutes from me and then Q&A? And would a live demo work, or should I keep it to slides? Looking forward to the run of show.\n\nPriya"
+    },
+    {
+      "id": "m-github-1206",
+      "thread_id": "t-github-1206",
+      "from": "GitHub",
+      "subject": "[factory-kit] All checks passed on release/v0.18",
+      "date": "2026-12-06T07:10:00",
+      "unread": true,
+      "automated": true,
+      "snippet": "All checks have passed. 14 successful checks.",
+      "body": "All checks have passed on release/v0.18. 14 successful checks."
+    }
+  ]
+}

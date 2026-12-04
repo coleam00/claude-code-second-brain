@@ -1,0 +1,149 @@
+{
+  "project": "Second Brain Demo",
+  "tasks": [
+    {
+      "id": "task-1",
+      "name": "Publish Monday video: parallel AI coding",
+      "due": "2026-11-30",
+      "completed": true,
+      "area": "YouTube",
+      "notes": ""
+    },
+    {
+      "id": "task-2",
+      "name": "Send Priya date options for the evals workshop",
+      "due": "2026-11-30",
+      "completed": true,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-3",
+      "name": "Module 6 lesson descriptions",
+      "due": "2026-12-02",
+      "completed": true,
+      "area": "Community",
+      "notes": ""
+    },
+    {
+      "id": "task-4",
+      "name": "Prep Friday workshop: Understanding the codebase you didn't write",
+      "due": "2026-12-03",
+      "completed": true,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-5",
+      "name": "Deliver Friday workshop: Understanding the codebase you didn't write",
+      "due": "2026-12-04",
+      "completed": true,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-6",
+      "name": "Publish course module 6",
+      "due": "2026-12-04",
+      "completed": true,
+      "area": "Community",
+      "notes": ""
+    },
+    {
+      "id": "task-7",
+      "name": "v0.18 cold-setup test on a fresh Windows home",
+      "due": "2026-12-05",
+      "completed": true,
+      "area": "Factory",
+      "notes": ""
+    },
+    {
+      "id": "task-8",
+      "name": "Review Theo's v0.18 release notes",
+      "due": "2026-12-07",
+      "completed": false,
+      "area": "Factory",
+      "notes": "Before the 2 PM tag."
+    },
+    {
+      "id": "task-9",
+      "name": "Record: Claude Code skills, explained",
+      "due": "2026-12-08",
+      "completed": false,
+      "area": "YouTube",
+      "notes": ""
+    },
+    {
+      "id": "task-10",
+      "name": "Host live AMA: course module 6",
+      "due": "2026-12-08",
+      "completed": false,
+      "area": "Community",
+      "notes": ""
+    },
+    {
+      "id": "task-11",
+      "name": "Pick thumbnail for the skills video",
+      "due": "2026-12-08",
+      "completed": false,
+      "area": "YouTube",
+      "notes": ""
+    },
+    {
+      "id": "task-12",
+      "name": "Send Priya the run of show and meeting link",
+      "due": "2026-12-09",
+      "completed": false,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-13",
+      "name": "Send Marcus the agenda for Harbor call 3",
+      "due": "2026-12-09",
+      "completed": false,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-14",
+      "name": "Prep Friday workshop: Evals for agent workflows (guest Priya)",
+      "due": "2026-12-10",
+      "completed": false,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-15",
+      "name": "Deliver Friday workshop: Evals for agent workflows",
+      "due": "2026-12-11",
+      "completed": false,
+      "area": "Workshops",
+      "notes": ""
+    },
+    {
+      "id": "task-16",
+      "name": "Northwind exercise repo on their shipping-rates service",
+      "due": "2026-12-11",
+      "completed": false,
+      "area": "Workshops",
+      "notes": "Their four leads want it by Thu 12/10."
+    },
+    {
+      "id": "task-17",
+      "name": "Record course module 7",
+      "due": "2026-12-12",
+      "completed": false,
+      "area": "Community",
+      "notes": ""
+    },
+    {
+      "id": "task-18",
+      "name": "Community tutor production cutover",
+      "due": "2026-12-18",
+      "completed": false,
+      "area": "Factory",
+      "notes": "Blocked on the email sender and the account re-import."
+    }
+  ]
+}

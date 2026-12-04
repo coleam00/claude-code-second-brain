@@ -1,0 +1,55 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume|clear|compact",
+        "hooks": [
+          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 1", "timeout": 15 },
+          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 2", "timeout": 15 },
+          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 3", "timeout": 15 },
+          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 4", "timeout": 15 }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/session_end.py", "timeout": 10 }]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/pre_compact.py", "timeout": 10 }]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Edit|MultiEdit|Write",
+        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/protect_files.py", "timeout": 5 }]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Read",
+      "Glob",
+      "Grep",
+      "Edit(Memory/**)",
+      "Write(Memory/**)",
+      "Edit(Wiki/**)",
+      "Write(Wiki/**)",
+      "Edit(reviews/**)",
+      "Write(reviews/**)",
+      "Edit(.claude/skills/**)",
+      "Write(.claude/skills/**)",
+      "Edit(.claude/scripts/**)",
+      "Write(.claude/scripts/**)",
+      "Edit(CLAUDE.md)",
+      "Bash(python3 .claude/scripts/*)",
+      "Bash(python3 .claude/skills/*)",
+      "Bash(python .claude/skills/*)",
+      "Bash(python3 .claude/skills/llm-wiki/scripts/wiki_ops.py *)",
+      "Bash(python .claude/scripts/*)",
+      "Bash(python .claude/skills/llm-wiki/scripts/wiki_ops.py *)"
+    ]
+  }
+}

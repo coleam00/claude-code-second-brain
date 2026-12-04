@@ -1,0 +1,92 @@
+"""Paths and small helpers shared by the hooks, skills and scripts.
+
+Standard library only, so every hook runs with a bare `python` on any machine,
+including the cloud sessions a routine starts.
+"""
+
+from __future__ import annotations
+
+import os
+import re
+from datetime import datetime, timedelta
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+MEMORY = ROOT / "Memory"
+WIKI = ROOT / "Wiki"
+DAILY = MEMORY / "daily"
+DATA = ROOT / ".claude" / "data"
+STATE = DATA / "state"
+FIXTURES = DATA / "fixtures"
+
+OWNER = "Cole"
+TZ_NAME = "America/Chicago"
+
+DAILY_LOG_HEADER = "# Daily Log: {date}\n\n"
+
+
+def now() -> datetime:
+    """Local time. DEMO_NOW=YYYY-MM-DDTHH:MM pins the clock for tests and rehearsals."""
+    pinned = os.environ.get("DEMO_NOW")
+    if pinned:
+        return datetime.fromisoformat(pinned)
+    try:
+        from zoneinfo import ZoneInfo
+
+        return datetime.now(ZoneInfo(TZ_NAME)).replace(tzinfo=None)
+    except Exception:
+        return datetime.now()
+
+
+def today_str() -> str:
+    return now().strftime("%Y-%m-%d")
+
+
+def daily_log_path(day: str | None = None) -> Path:
+    return DAILY / f"{day or today_str()}.md"
+
+
+def append_to_daily_log(section: str, content: str, day: str | None = None) -> Path:
+    """Append `### {section} (HH:MM)` + content to the end of the day's log (an event: append-only)."""
+    path = daily_log_path(day)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    if not path.exists() or not path.read_text(encoding="utf-8").strip():
+        path.write_text(DAILY_LOG_HEADER.format(date=day or today_str()), encoding="utf-8")
+    stamp = now().strftime("%H:%M")
+    with path.open("a", encoding="utf-8", newline="\n") as f:
+        f.write(f"### {section} ({stamp})\n\n{content.strip()}\n\n")
+    return path
+
+
+def read(path: Path) -> str:
+    try:
+        return path.read_text(encoding="utf-8")
+    except (FileNotFoundError, UnicodeDecodeError):
+        return ""
+
+
+def strip_frontmatter(text: str) -> str:
+    if text.startswith("---"):
+        end = text.find("\n---", 3)
+        if end != -1:
+            return text[end + 4 :].lstrip("\n")
+    return text
+
+
+def frontmatter(text: str) -> dict[str, str]:
+    """Tiny YAML-ish reader: top-level `key: value` pairs only (enough for page metadata)."""
+    out: dict[str, str] = {}
+    if not text.startswith("---"):
+        return out
+    end = text.find("\n---", 3)
+    if end == -1:
+        return out
+    for line in text[3:end].splitlines():
+        m = re.match(r"^([A-Za-z_][\w-]*):\s*(.*)$", line)
+        if m:
+            out[m.group(1)] = m.group(2).strip()
+    return out
+
+
+def yesterday_str() -> str:
+    return (now() - timedelta(days=1)).strftime("%Y-%m-%d")

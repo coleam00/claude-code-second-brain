@@ -1,0 +1,65 @@
+{
+  "collapse-filter": true,
+  "search": "-path:drafts",
+  "showTags": false,
+  "showAttachments": false,
+  "hideUnresolved": true,
+  "showOrphans": false,
+  "collapse-color-groups": false,
+  "colorGroups": [
+    {
+      "query": "path:Memory/entities",
+      "color": {
+        "a": 1,
+        "rgb": 14251863
+      }
+    },
+    {
+      "query": "path:Memory/topics",
+      "color": {
+        "a": 1,
+        "rgb": 13215850
+      }
+    },
+    {
+      "query": "path:Memory/daily",
+      "color": {
+        "a": 1,
+        "rgb": 9080728
+      }
+    },
+    {
+      "query": "file:MEMORY OR file:SOUL OR file:USER OR file:core-memories",
+      "color": {
+        "a": 1,
+        "rgb": 10260433
+      }
+    },
+    {
+      "query": "path:Wiki/concepts OR path:Wiki/comparisons OR file:overview",
+      "color": {
+        "a": 1,
+        "rgb": 7248849
+      }
+    },
+    {
+      "query": "path:Wiki/sources",
+      "color": {
+        "a": 1,
+        "rgb": 8366218
+      }
+    }
+  ],
+  "collapse-display": true,
+  "showArrow": false,
+  "textFadeMultiplier": 0,
+  "nodeSizeMultiplier": 1.3,
+  "lineSizeMultiplier": 1,
+  "collapse-forces": true,
+  "centerStrength": 0.5,
+  "repelStrength": 12,
+  "linkStrength": 1,
+  "linkDistance": 200,
+  "scale": 1,
+  "close": false
+}

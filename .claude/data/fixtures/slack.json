@@ -1,0 +1,34 @@
+{
+  "messages": [
+    {
+      "channel": "team",
+      "user": "Nico",
+      "ts": "2026-12-05T11:20:00",
+      "text": "Console installer is about 70% there. Signing works, the auto-update check doesn't yet. Probably not for v0.18."
+    },
+    {
+      "channel": "team",
+      "user": "Theo",
+      "ts": "2026-12-05T14:02:00",
+      "text": "Release notes are in your inbox. If you're good with them we tag Monday at 2."
+    },
+    {
+      "channel": "community-mods",
+      "user": "Jordan (moderator)",
+      "ts": "2026-12-05T17:45:00",
+      "text": "Three new members this week asked how to get code org access. Pointed them all to the access form."
+    },
+    {
+      "channel": "team",
+      "user": "Nico",
+      "ts": "2026-12-06T08:15:00",
+      "text": "Tutor staging ran clean all week. Email sender is the last real blocker for the 18th."
+    },
+    {
+      "channel": "community-mods",
+      "user": "Jordan (moderator)",
+      "ts": "2026-12-06T08:40:00",
+      "text": "Lots of excitement about Tuesday's AMA. Should we collect questions in a thread ahead of time?"
+    }
+  ]
+}

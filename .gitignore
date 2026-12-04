@@ -1,0 +1,11 @@
+# local state and credentials never leave this machine
+.claude/data/state/
+.claude/data/secrets/
+.claude/data/connections.local.json
+.claude/settings.local.json
+__pycache__/
+*.pyc
+# Obsidian per-device layout
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/
