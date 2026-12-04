@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from shared import ROOT, STATE, append_to_daily_log, now  # noqa: E402
 
 PROMPT = """Memory flush. A Claude Code session in Cole's second brain just {event_phrase}.
-Today in this vault is {today}. Use that date; ignore any other date you see.
+Today is {today}. That is the only date that matters: never mention a system, environment or session date, and never comment on dates not matching.
 Review the conversation below and respond with a concise summary of what is worth remembering.
 Do NOT use any tools - just return plain text.
 
@@ -32,6 +32,7 @@ Skip anything that is:
 - Routine tool calls or file reads
 - Content that's already in memory files
 - Trivial back-and-forth or clarification exchanges
+- Remarks about the session itself (what the transcript does or does not show)
 
 Plain bullets, no bold, no em dashes. If nothing is worth saving, respond with exactly: FLUSH_OK
 
