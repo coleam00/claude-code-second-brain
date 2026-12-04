@@ -1,5 +1,6 @@
 {
   "theme": "obsidian",
   "accentColor": "#D97757",
-  "showRibbon": true
+  "showRibbon": true,
+  "baseFontSize": 19
 }
