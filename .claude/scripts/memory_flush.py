@@ -14,9 +14,10 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from shared import ROOT, STATE, append_to_daily_log  # noqa: E402
+from shared import ROOT, STATE, append_to_daily_log, now  # noqa: E402
 
 PROMPT = """Memory flush. A Claude Code session in Cole's second brain just {event_phrase}.
+Today in this vault is {today}. Use that date; ignore any other date you see.
 Review the conversation below and respond with a concise summary of what is worth remembering.
 Do NOT use any tools - just return plain text.
 
@@ -45,7 +46,8 @@ SECTION = {"SessionEnd": "Session Flush", "PreCompact": "Pre-Compaction Flush"}
 def summarize(context: str, event: str) -> str:
     claude = shutil.which("claude") or "claude"
     phrase = "ended" if event == "SessionEnd" else "is about to be compacted"
-    prompt = PROMPT.format(event_phrase=phrase, context=context[-15_000:])
+    today = now().strftime("%A, %B %#d, %Y") if sys.platform == "win32" else now().strftime("%A, %B %-d, %Y")
+    prompt = PROMPT.format(event_phrase=phrase, today=today, context=context[-15_000:])
     import os
 
     env = {**os.environ, "DEMO_SKIP_FLUSH": "1"}  # the flush's own session must not flush
