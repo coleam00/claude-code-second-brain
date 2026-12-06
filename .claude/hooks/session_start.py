@@ -11,7 +11,7 @@ PARTS, one hook call each (see .claude/settings.json), every part kept under PAR
   part 1  Today, Soul, Long-Term Memory: Current State   (never trimmed)
   part 2  User, Core Memories                             (User shaves if needed)
   part 3  the rest of the MEMORY.md index, Repositories   (index shaves first)
-  part 4  Recent Daily Log                                (newest lines kept)
+  part 4  Wiki index, Recent Daily Log                    (newest lines kept)
 
 Usage:  session_start.py --part N      (what a hook runs)
         session_start.py --print       (all parts, exactly as a session receives them)
@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from shared import DAILY, MEMORY, daily_log_path, now, read, strip_frontmatter  # noqa: E402
+from shared import DAILY, MEMORY, WIKI, daily_log_path, now, read, strip_frontmatter  # noqa: E402
 
 PART_BUDGET = 9_000          # under Claude Code's 10,000-char inline limit, with headroom
 MAX_DAILY_LOG_LINES = 40
@@ -115,6 +115,7 @@ def parts() -> dict[int, list[dict]]:
             {"label": "Repositories", "body": strip_frontmatter(read(MEMORY / "REPOSITORIES.md")).strip(), "priority": 2},
         ],
         4: [
+            {"label": "Wiki Index", "body": strip_frontmatter(read(WIKI / "index.md")).strip(), "priority": 2},
             {"label": "Recent Daily Log", "body": recent_daily_log(), "priority": 1},
         ],
     }

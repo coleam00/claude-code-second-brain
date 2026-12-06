@@ -56,7 +56,7 @@ Every fact in the brain is one of two kinds (MEMORY.md, entity pages, how-I-work
 
 ## How it runs
 
-- **Hooks** (`.claude/settings.json`): `SessionStart` loads SOUL, USER, the whole Current State block, the rest of the index, core memories and today's log into every session. `SessionEnd` and `PreCompact` save a summary of the session to today's daily log. `PreToolUse` protects raw sources, SOUL.md and every `## Log`.
+- **Hooks** (`.claude/settings.json`): `SessionStart` loads SOUL, USER, the whole Current State block, the rest of the index, core memories, the wiki index and today's log into every session. `SessionEnd` and `PreCompact` save a summary of the session to today's daily log. `PreToolUse` protects raw sources, SOUL.md and every `## Log`.
 - **Skills** (`.claude/skills/`): `check-in` (inbox, calendar, tasks, Slack), `email-draft`, `reflect` (promote the day into the pages), `llm-wiki` (ingest, query, lint), `memory-lint` (health check of the whole brain), `integrations` (the command line below). A skill keeps its own scripts in its folder.
 - **Integrations** (`.claude/skills/integrations/scripts/query.py`): Gmail, Google Calendar, tasks and Slack behind one small command line. Skills never call an API directly.
 - **Scheduled** (`.claude/scripts/scheduled_checkin.py`, `scheduled_reflect.py`): the same skills run headless on a timer.
