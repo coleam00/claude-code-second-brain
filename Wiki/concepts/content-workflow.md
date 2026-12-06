@@ -4,6 +4,7 @@ type: concept
 tags: [youtube, process]
 related:
   - "[[community]]"
+  - "[[megan]]"
 created: 2026-08-15
 updated: 2026-12-04
 ---
@@ -27,7 +28,9 @@ How a YouTube video goes from idea to published. Three long-form videos a week, 
 - (2026-12-02) Published Wednesday's video on the factory's validation stage.
 - (2026-12-04) Script final for the skills video; demo repo tested end to end.
 - (2026-12-04) Published Friday's video on reading a codebase you didn't write.
+- (2026-12-04) [[megan]] sent three thumbnail concepts for the skills video.
+- (2026-12-05) Megan proposed Wed 12/9 1:00 PM for the skills video edit review, before the 7:00 PM publish.
 
 ## Related
 
-Workshops often reuse that week's video build ([[community]]).
+Workshops often reuse that week's video build ([[community]]). Final cuts and thumbnail concepts: [[megan]].

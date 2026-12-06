@@ -25,6 +25,7 @@ The AI tutor members chat with about the course and workshop replays. Being rebu
 - (2026-11-24) Staging deploys automatically from main.
 - (2026-12-01) Staging stable for a week. Nico listed what blocks cutover.
 - (2026-12-03) Cutover target set to Fri 12/18, after the email sender and the account import.
+- (2026-12-05) [[ashley]] finished the member export for the account re-import; she hands it to Nico Mon 12/7.
 
 ## Related
 

@@ -11,6 +11,7 @@ _The index. Loaded into every session. `## Current State` holds one dated line p
 - **Course modules** (2026-12-04): module 6 of 8 published Fri 12/4, all 10 lessons published Fri 12/4 with descriptions and chapters. Module 7 records Sat 12/12. -> [[community]]
 - **Factory kit v0.18 release** (2026-12-05): release candidate passing every check, cold setup on a fresh Windows home went from empty folder to first PR in 14 minutes. Tag Mon 12/7 at 2 PM, after Cole reviews Theo's release notes. -> [[software-factory]]
 - **Factory console map view** (2026-12-02): Windows fix shipped; the map loads in about 6 seconds (was never loading). Next is generating the map from the pack instead of a hand-kept file. -> [[factory-console]]
+- **January meetup talk (Jake)** (2026-12-03): talk at Jake's developer meetup Thu Jan 14, on at 6:30 PM, on running a software factory. Title and short bio due Mon Dec 21; prep call Mon Dec 14 2:00 PM (he proposed it). Reply drafted, title still open. -> [[jake]]
 - **Community tutor cutover** (2026-12-03): staging live and stable; cutover to production blocked on the email sender and re-importing member accounts. Target Fri 12/18. -> [[community-tutor]]
 
 ## Active Items
@@ -18,6 +19,8 @@ _The index. Loaded into every session. `## Current State` holds one dated line p
 _To-dos with a date. New items go at the TOP of Today / This Week. Each: `(Mon DD) summary -> [[page]]`._
 
 ### Today / This Week
+- (Dec 5) **Edit review of the skills video with Megan** - she proposed Wed 12/9 1:00 PM, before it publishes at 7:00 PM; reply drafted. -> [[megan]]
+- (Dec 3) **Send Jake a talk title and short bio** - due Mon 12/21. -> [[jake]]
 - (Dec 5) **Review Theo's v0.18 release notes** before the Monday tag. -> [[software-factory]]
 - (Dec 4) **Pick the thumbnail for the Wed 12/9 video** (three concepts in the video folder). -> [[content-workflow]]
 - (Dec 3) **Send Priya the run of show and meeting link** - due Wed 12/9. -> [[priya]]
@@ -41,6 +44,12 @@ _People, clients and projects live in `Wiki/entities/`. The full catalog is the 
 - [[community]] - The paid community: Friday workshops, course modules, AMAs
 - [[theo]] - Lead engineer on the factory kit
 - [[priya]] - Guest presenter, Friday workshop 12/11 (evals)
+- [[elena]] - VP of Engineering at Northwind Labs, the workshop contact
+- [[marcus]] - R&D lead at Harbor Analytics, the follow-up calls contact
+- [[megan]] - Freelance video editor: final cuts and thumbnail concepts
+- [[ashley]] - On the team: community support and member access
+- [[jake]] - Runs a developer meetup; Cole's talk there Thu Jan 14
+- [[ryan]] - Member running the factory kit at his company
 
 ## Wiki Pages: How I Work
 

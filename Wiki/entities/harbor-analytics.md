@@ -5,6 +5,7 @@ category: client
 tags: [client, workshop, follow-up]
 related:
   - "[[workshop-playbook]]"
+  - "[[marcus]]"
 created: 2026-10-28
 updated: 2026-12-03
 ---
@@ -31,4 +32,4 @@ Data platform team (R&D group, 17 engineers). Had Cole run a 4-hour virtual work
 
 ## Related
 
-Delivered with the [[workshop-playbook]].
+Delivered with the [[workshop-playbook]]. Contact: [[marcus]].

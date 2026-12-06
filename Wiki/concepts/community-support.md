@@ -5,6 +5,7 @@ tags: [community, support, email]
 related:
   - "[[community]]"
   - "[[email-drafting-rules]]"
+  - "[[ashley]]"
 created: 2026-09-10
 updated: 2026-12-02
 ---
@@ -24,7 +25,8 @@ How member questions and access requests get handled. The assistant drafts every
 - (2026-11-18) Access form went live; manual adds stopped.
 - (2026-11-20) Lesson from four replies: Cole deletes offered calls every time. Rule 6 added.
 - (2026-12-02) Two access questions this week, both pointed to the form.
+- (2026-12-05) [[ashley]] reports the access form queue is empty. She checks every new member got in; anyone the form fails twice goes to Nico.
 
 ## Related
 
-Part of running the [[community]].
+Part of running the [[community]]. Run day to day with [[ashley]].

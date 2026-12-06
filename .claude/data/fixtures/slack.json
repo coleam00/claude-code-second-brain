@@ -14,6 +14,18 @@
     },
     {
       "channel": "community-mods",
+      "user": "Ashley",
+      "ts": "2026-12-05T15:40:00",
+      "text": "Access form queue is empty. Member export for the tutor re-import is done, I'll hand it to Nico Monday."
+    },
+    {
+      "channel": "factory-kit",
+      "user": "Ryan (member)",
+      "ts": "2026-12-05T16:10:00",
+      "text": "Proxy fix worked, cold setup ran clean on three of our machines. Sent you an email about v0.17 vs v0.18."
+    },
+    {
+      "channel": "community-mods",
       "user": "Jordan (moderator)",
       "ts": "2026-12-05T17:45:00",
       "text": "Three new members this week asked how to get code org access. Pointed them all to the access form."

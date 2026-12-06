@@ -144,6 +144,14 @@
       "completed": false,
       "area": "Factory",
       "notes": "Blocked on the email sender and the account re-import."
+    },
+    {
+      "id": "task-19",
+      "name": "Send Jake a talk title and short bio",
+      "due": "2026-12-21",
+      "completed": false,
+      "area": "Workshops",
+      "notes": "For the January meetup talk, Thu Jan 14."
     }
   ]
 }

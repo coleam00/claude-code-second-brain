@@ -21,6 +21,12 @@ _The catalog of every wiki page: who and what (entities), ideas and how Cole wor
 ### People
 - [[theo]] - Lead engineer on the factory kit
 - [[priya]] - Guest presenter, Friday workshop 12/11 (evals)
+- [[elena]] - VP of Engineering at Northwind Labs, the workshop contact
+- [[marcus]] - R&D lead at Harbor Analytics, the follow-up calls contact
+- [[megan]] - Freelance video editor: final cuts and thumbnail concepts
+- [[ashley]] - On the team: community support and member access
+- [[jake]] - Runs a developer meetup; Cole's talk Thu Jan 14
+- [[ryan]] - Member running the factory kit at his company
 
 ## Concepts: How I Work
 
@@ -37,17 +43,24 @@ _The catalog of every wiki page: who and what (entities), ideas and how Cole wor
 - [[retrieval]] - Navigation vs search for finding material (flagged: contradiction with context-engineering)
 - [[evals]] - Outcome, trajectory and holdout checks for agent workflows
 - [[prompt-caching]] - Stable prefix first so repeated calls are cheap
+- [[agent-skills]] - Procedures packaged as folders, loaded only when a task needs them
+- [[scheduled-agents]] - Agents on a timer: cold starts, quiet by default, write back
 
 ## Sources
 
 - [[sources/2026-11-02-context-is-a-budget]] - Ines: context as a budget, index-first, trim order
 - [[sources/2026-11-09-memory-that-stays-true]] - Marco: state vs event, structure over instructions
 - [[sources/2026-11-16-evals-for-agent-workflows]] - Dana: agent evals, holdout tests
+- [[sources/2026-11-17-skills-are-folders]] - Lena: skills as folders, the description as trigger
+- [[sources/2026-11-19-plan-before-you-build]] - Sam: plan-then-execute, checks inside the plan
+- [[sources/2026-11-23-agents-on-a-timer]] - Omar: scheduled agents, quiet by default, silent failure
 - [[sources/2026-12-01-prompt-caching-for-agent-loops]] - Ravi: caching, the 100-page claim
 
 ## Comparisons
 
 - [[retrieval-vs-llm-wiki]] - Vector retrieval vs an LLM-maintained wiki
+- [[skills-vs-long-prompts]] - A procedure in a skill vs in the always-loaded prompt
+- [[scheduled-agents-vs-chat-sessions]] - The same agent on a timer vs in a chat
 
 ---
-_Last updated: 2026-12-05 | 8 entities, 10 concepts, 4 sources, 1 comparison_
+_Last updated: 2026-12-05 | 14 entities, 12 concepts, 7 sources, 3 comparisons_

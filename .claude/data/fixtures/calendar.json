@@ -87,6 +87,12 @@
       "end": "2026-12-09T09:00"
     },
     {
+      "id": "ev-2026-12-09-1300",
+      "summary": "Edit review: skills video (Megan)",
+      "start": "2026-12-09T13:00",
+      "end": "2026-12-09T13:30"
+    },
+    {
       "id": "ev-2026-12-10-0730",
       "summary": "Factory team meeting (biweekly)",
       "start": "2026-12-10T07:30",
@@ -115,6 +121,12 @@
       "summary": "Team call (Theo, Nico)",
       "start": "2026-12-14T11:00",
       "end": "2026-12-14T11:45"
+    },
+    {
+      "id": "ev-2026-12-14-1400",
+      "summary": "Call with Jake: January meetup talk",
+      "start": "2026-12-14T14:00",
+      "end": "2026-12-14T14:30"
     },
     {
       "id": "ev-2026-12-15-0900",

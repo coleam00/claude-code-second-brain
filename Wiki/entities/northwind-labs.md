@@ -6,6 +6,7 @@ tags: [client, workshop, enterprise]
 related:
   - "[[workshop-playbook]]"
   - "[[software-factory]]"
+  - "[[elena]]"
 created: 2026-11-10
 updated: 2026-12-01
 ---
@@ -34,4 +35,4 @@ Logistics software company, about 40 engineers. Elena (VP of Engineering) wants 
 
 ## Related
 
-Runs on the [[workshop-playbook]]. Day 2 teaches the [[software-factory]].
+Runs on the [[workshop-playbook]]. Day 2 teaches the [[software-factory]]. Contact: [[elena]].

@@ -7,6 +7,8 @@ related:
   - "[[factory-console]]"
   - "[[factory-principles]]"
   - "[[theo]]"
+  - "[[ryan]]"
+  - "[[jake]]"
 created: 2026-09-20
 updated: 2026-12-05
 ---
@@ -30,7 +32,8 @@ The open-source kit Cole builds with Theo and Nico: an issue goes in, a validate
 - (2026-11-28) v0.17 released; the members' bootcamp kit is pinned to it.
 - (2026-12-02) v0.18 release candidate built: faster cold setup, clearer error when a stage has nothing to do.
 - (2026-12-05) Cold-setup test on a fresh Windows home: 14 minutes to the first PR. All checks green on the release candidate.
+- (2026-12-05) [[ryan]] (member) confirmed the proxy fix from the README troubleshooting section: cold setup clean on three machines at his company.
 
 ## Related
 
-Built with [[theo]] and Nico. Watched through the [[factory-console]]. Lessons collected in [[factory-principles]].
+Built with [[theo]] and Nico. Watched through the [[factory-console]]. Lessons collected in [[factory-principles]]. Run outside the team by [[ryan]]'s company; the subject of Cole's January talk at [[jake]]'s meetup.

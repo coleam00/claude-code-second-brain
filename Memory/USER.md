@@ -52,7 +52,9 @@
 ### Team
 - **Theo:** lead engineer on the software factory kit (releases, reviews).
 - **Nico:** engineer on the factory console and the community tutor.
-- Editing is done by Cole with his own editing pipeline. Community support emails are drafted by the assistant and sent by Cole.
+- **Ashley:** community support and member access with Cole (the access form queue, member questions). See [[ashley]].
+- **Megan:** freelance video editor. Cole's editing pipeline makes the rough cut; Megan does the final cut on the YouTube videos and makes thumbnail concepts. Workshop replays and course lessons Cole edits himself. See [[megan]].
+- Community support emails are drafted by the assistant and sent by Cole.
 
 ## Integrations
 

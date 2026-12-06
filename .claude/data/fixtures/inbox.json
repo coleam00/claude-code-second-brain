@@ -1,6 +1,126 @@
 {
   "messages": [
     {
+      "id": "m-theo-1130",
+      "thread_id": "t-theo-1130",
+      "from": "Theo",
+      "subject": "v0.18 scope",
+      "date": "2026-11-30T07:55:00",
+      "unread": false,
+      "snippet": "For v0.18 I'd keep it to two things: faster cold setup and a clear error when a stage has nothing to do.",
+      "body": "Morning. For v0.18 I'd keep it to two things: faster cold setup, and a clear error when a stage has nothing to do. The console installer can wait. OK to lock that on today's call?\n\nTheo"
+    },
+    {
+      "id": "m-survey-1130",
+      "thread_id": "t-survey-1130",
+      "from": "Research team",
+      "subject": "5-minute survey on AI coding in teams",
+      "date": "2026-11-30T13:05:00",
+      "unread": false,
+      "snippet": "We're surveying developers about how their teams use AI coding tools.",
+      "body": "We're surveying developers about how their teams use AI coding tools. It takes about five minutes, and we'd love your perspective."
+    },
+    {
+      "id": "m-ashley-1201",
+      "thread_id": "t-ashley-1201",
+      "from": "Ashley",
+      "subject": "Access form question",
+      "date": "2026-12-01T07:50:00",
+      "unread": false,
+      "snippet": "If the form fails for someone, should I add them to the code org by hand?",
+      "body": "Hi Cole, quick one on the access form. If it fails for someone (wrong GitHub username, or it just doesn't add them), should I add them to the code org by hand so they're not stuck? Ashley"
+    },
+    {
+      "id": "m-cfp-1201",
+      "thread_id": "t-cfp-1201",
+      "from": "Program committee",
+      "subject": "Call for talks closes Dec 4",
+      "date": "2026-12-01T08:10:00",
+      "unread": false,
+      "snippet": "A reminder that our call for talks closes Friday, December 4.",
+      "body": "A reminder that our call for talks closes Friday, December 4. We'd love to see a submission from you on AI coding agents."
+    },
+    {
+      "id": "m-cole-1201-ashley",
+      "thread_id": "t-ashley-1201",
+      "from": "Cole",
+      "subject": "Re: Access form question",
+      "date": "2026-12-01T15:05:00",
+      "unread": false,
+      "snippet": "Form only, never by hand.",
+      "body": "Hi Ashley,\n\nGood question! Form only, never by hand. If someone typed the wrong username, ask them to submit it again. If the form fails twice for the same person, send it to Nico so he can fix the form.\n\nThanks,\nCole"
+    },
+    {
+      "id": "m-jake-1201",
+      "thread_id": "t-jake-1201",
+      "from": "Jake",
+      "subject": "Talk at our January meetup?",
+      "date": "2026-12-01T18:10:00",
+      "unread": false,
+      "snippet": "Would you give a talk in mid-January? 30 minutes plus questions.",
+      "body": "Hi Cole, I run a developer meetup here, about 120 people most months, evenings. Would you give a talk in mid-January? 30 minutes plus questions, any topic around building with AI coding agents. The second or third Thursday works best for us. Jake"
+    },
+    {
+      "id": "m-cole-1202-jake",
+      "thread_id": "t-jake-1201",
+      "from": "Cole",
+      "subject": "Re: Talk at our January meetup?",
+      "date": "2026-12-02T13:20:00",
+      "unread": false,
+      "snippet": "Yes, I'd love to. Thursday Jan 14 works best on my side.",
+      "body": "Hi Jake,\n\nThanks for the invite! Yes, I'd love to. Thursday Jan 14 works best on my side. I'm thinking a talk on running a software factory: issues in, validated PRs out.\n\nThanks,\nCole"
+    },
+    {
+      "id": "m-ryan-1202",
+      "thread_id": "t-ryan-1202",
+      "from": "Ryan (member)",
+      "subject": "Cold setup fails behind our proxy",
+      "date": "2026-12-02T19:20:00",
+      "unread": false,
+      "snippet": "Cold setup stops at the worktree step with a network error. Can the factory use our own issue label?",
+      "body": "Hi Cole, we're trying the factory kit at work. Cold setup stops at the worktree step with a network error, I think because of our company proxy. Also, can the factory pick up our own issue label instead of the default one? Ryan"
+    },
+    {
+      "id": "m-megan-1203",
+      "thread_id": "t-megan-1203",
+      "from": "Megan",
+      "subject": "Friday's video, first cut",
+      "date": "2026-12-03T09:10:00",
+      "unread": false,
+      "snippet": "First cut is in the shared folder. Keep the terminal section or trim it? Chapters from me or your pipeline?",
+      "body": "Hi Cole, first cut of Friday's video is in the shared folder. Two questions: keep the long terminal section around 6:40 or trim it? And do you want chapters from me or from your pipeline? Megan"
+    },
+    {
+      "id": "m-cole-1203-megan",
+      "thread_id": "t-megan-1203",
+      "from": "Cole",
+      "subject": "Re: Friday's video, first cut",
+      "date": "2026-12-03T11:30:00",
+      "unread": false,
+      "snippet": "Trim the terminal section to the last two commands. Chapters come from my pipeline.",
+      "body": "Hi Megan,\n\nLooks great! Trim the terminal section to the last two commands, the rest is waiting on output. Chapters come from my pipeline, I'll add them once the final file is in.\n\nThanks,\nCole"
+    },
+    {
+      "id": "m-jake-1203",
+      "thread_id": "t-jake-1203",
+      "from": "Jake",
+      "subject": "January talk: date, title, call",
+      "date": "2026-12-03T15:20:00",
+      "unread": false,
+      "snippet": "Thu Jan 14 is yours. Title and short bio by Mon Dec 21? Call Mon Dec 14 at 2 PM?",
+      "body": "Hi Cole, Thursday Jan 14 is yours, doors at 6:00 and you're on at 6:30. A software factory talk sounds great. Could you send a title and a short bio by Mon Dec 21 so I can post the event? Could we also do a quick call Mon Dec 14 at 2:00 PM about the room setup? Jake"
+    },
+    {
+      "id": "m-cole-1203-ryan",
+      "thread_id": "t-ryan-1202",
+      "from": "Cole",
+      "subject": "Re: Cold setup fails behind our proxy",
+      "date": "2026-12-03T16:10:00",
+      "unread": false,
+      "snippet": "Set the proxy in your environment before setup. The trigger label is one setting.",
+      "body": "Hi Ryan,\n\nThanks for trying it at work! Set the proxy in your environment before you run setup. Git needs it too, and the troubleshooting section of the README has both lines. And yes, the trigger label is one setting in the factory config.\n\nThanks,\nCole"
+    },
+    {
       "id": "m-elena-1204",
       "thread_id": "t-elena-1204",
       "from": "Elena (Northwind Labs)",
@@ -30,6 +150,16 @@
       "automated": true,
       "snippet": "Elena has updated this event: now Tue Dec 15 - Wed Dec 16, 9:00am - 1:00pm (Central).",
       "body": "This event has been changed. Northwind Labs agentic engineering workshop. When: Tue Dec 15 - Wed Dec 16, 9:00am - 1:00pm Central."
+    },
+    {
+      "id": "m-megan-1204",
+      "thread_id": "t-megan-1204",
+      "from": "Megan",
+      "subject": "Thumbnail concepts for the skills video",
+      "date": "2026-12-04T13:05:00",
+      "unread": false,
+      "snippet": "Three concepts are in the video folder.",
+      "body": "Hi Cole, three thumbnail concepts for the skills video are in the video folder. No rush, just need the pick before the final file. Megan"
     },
     {
       "id": "m-aisha-1204",
@@ -62,6 +192,16 @@
       "body": "Hi Cole,\n\nTwo things before Thursday's call (12/10, 2pm):\n1. Could you send an agenda by Wednesday? We'd like most of the time on holdout tests for our pipeline service, and some on who should review agent PRs.\n2. Can our lead developer, Ana, join this time?\n\nThanks,\nMarcus"
     },
     {
+      "id": "m-megan-1205",
+      "thread_id": "t-megan-1205",
+      "from": "Megan",
+      "subject": "Skills video: raw files and review",
+      "date": "2026-12-05T11:00:00",
+      "unread": false,
+      "snippet": "When will Tuesday's raw files land? Edit review Wed Dec 9 at 1 PM? Which thumbnail?",
+      "body": "Hi Cole, for the skills video: when will Tuesday's raw files be in the shared folder? Could we do the edit review Wed Dec 9 at 1:00 PM, so we're done well before it goes out at 7? And which thumbnail are we going with? Megan"
+    },
+    {
       "id": "m-lucas-1205",
       "thread_id": "t-lucas-1205",
       "from": "Lucas (member)",
@@ -70,6 +210,16 @@
       "unread": true,
       "snippet": "I joined last week but I still can't see the private code repos.",
       "body": "Hey Cole, I joined last week but I still can't see the private code repos. Is there something I need to do? Lucas"
+    },
+    {
+      "id": "m-ryan-1205",
+      "thread_id": "t-ryan-1205",
+      "from": "Ryan (member)",
+      "subject": "v0.17 now or wait for v0.18?",
+      "date": "2026-12-05T14:10:00",
+      "unread": false,
+      "snippet": "The proxy fix worked. Start our pilot on v0.17 or wait for v0.18?",
+      "body": "Hi Cole, the proxy fix worked, cold setup ran clean on three of our machines. Should we start our pilot on v0.17 now, or wait for v0.18? Ryan"
     },
     {
       "id": "m-elena-1205",
