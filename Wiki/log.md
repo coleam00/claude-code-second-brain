@@ -28,18 +28,6 @@ _Chronological record of all wiki operations. Append-only._
 - Index updated: +2 entries
 - Contradictions flagged: 0
 
-## [2026-11-29] lint | Health check
-- Issues found: 1
-- Issues fixed: 1 (orphan: comparisons page linked from retrieval)
-- Issues flagged for review: 0
-
-## [2026-12-05] ingest | Prompt Caching for Agent Loops
-- Source: raw/2026-12-01-prompt-caching-for-agent-loops.md
-- Pages created: sources/2026-12-01-prompt-caching-for-agent-loops.md, concepts/prompt-caching.md
-- Pages updated: concepts/context-engineering.md, concepts/retrieval.md, overview.md
-- Index updated: +2 entries
-- Contradictions flagged: 1 (retrieval vs context-engineering: where an index stops scaling)
-
 ## [2026-11-21] ingest | Plan Before You Build
 - Source: raw/2026-11-19-plan-before-you-build.md
 - Pages created: sources/2026-11-19-plan-before-you-build.md
@@ -68,3 +56,15 @@ _Chronological record of all wiki operations. Append-only._
 ## [2026-11-28] query | "What changes when an agent runs on a timer instead of in a chat?"
 - Answer filed as: comparisons/scheduled-agents-vs-chat-sessions.md
 - Pages referenced: concepts/scheduled-agents.md, concepts/agent-memory.md
+
+## [2026-11-29] lint | Health check
+- Issues found: 1
+- Issues fixed: 1 (orphan: comparisons page linked from retrieval)
+- Issues flagged for review: 0
+
+## [2026-12-05] ingest | Prompt Caching for Agent Loops
+- Source: raw/2026-12-01-prompt-caching-for-agent-loops.md
+- Pages created: sources/2026-12-01-prompt-caching-for-agent-loops.md, concepts/prompt-caching.md
+- Pages updated: concepts/context-engineering.md, concepts/retrieval.md, overview.md
+- Index updated: +2 entries
+- Contradictions flagged: 1 (retrieval vs context-engineering: where an index stops scaling)

@@ -1,9 +1,10 @@
 ---
 name: llm-wiki
 description: |
-  Build and maintain Cole's external knowledge wiki in the Karpathy "LLM wiki" pattern: raw sources
-  stay untouched, the agent writes and rewrites interlinked pages on top of them, and an index read
-  first replaces search. Three operations: ingest a source, query the wiki, lint it.
+  Build and maintain the wiki at the heart of Cole's second brain, in the Karpathy "LLM wiki" pattern:
+  raw sources stay untouched, the agent writes and rewrites interlinked pages on top of them (entities,
+  concepts, sources, comparisons), and an index read first replaces search. Three operations: ingest
+  a source, query the wiki, lint it.
   Use when Cole says "ingest this", "add this article to the wiki", "what does the wiki say about",
   "query the wiki", "lint the wiki", or shares an article or paper to keep.
 ---
