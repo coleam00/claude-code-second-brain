@@ -10,10 +10,10 @@ Follow `Memory/HEARTBEAT.md`; it is the checklist. This file is the procedure.
 ## 1. Gather (one call)
 
 ```bash
-python3 .claude/scripts/query.py all
+python3 .claude/skills/integrations/scripts/query.py all
 ```
 
-That prints email, calendar (today + 7 days), tasks (overdue / due today / due soon) and Slack. Read a whole email thread with `python3 .claude/scripts/query.py gmail thread <thread_id>` before deciding anything about it.
+That prints email, calendar (today + 7 days), tasks (overdue / due today / due soon) and Slack. Read a whole email thread with `python3 .claude/skills/integrations/scripts/query.py gmail thread <thread_id>` before deciding anything about it.
 
 ## 2. Cross-check against memory
 

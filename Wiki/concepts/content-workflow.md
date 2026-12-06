@@ -1,6 +1,6 @@
 ---
 title: Content Workflow
-type: topic
+type: concept
 tags: [youtube, process]
 related:
   - "[[community]]"

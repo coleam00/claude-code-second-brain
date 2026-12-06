@@ -4,27 +4,61 @@
       {
         "matcher": "startup|resume|clear|compact",
         "hooks": [
-          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 1", "timeout": 15 },
-          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 2", "timeout": 15 },
-          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 3", "timeout": 15 },
-          { "type": "command", "command": "python3 .claude/hooks/session_start.py --part 4", "timeout": 15 }
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/session_start.py --part 1",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/session_start.py --part 2",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/session_start.py --part 3",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/session_start.py --part 4",
+            "timeout": 15
+          }
         ]
       }
     ],
     "SessionEnd": [
       {
-        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/session_end.py", "timeout": 10 }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/session_end.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreCompact": [
       {
-        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/pre_compact.py", "timeout": 10 }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/pre_compact.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "PreToolUse": [
       {
         "matcher": "Edit|MultiEdit|Write",
-        "hooks": [{ "type": "command", "command": "python3 .claude/hooks/protect_files.py", "timeout": 5 }]
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 .claude/hooks/protect_files.py",
+            "timeout": 5
+          }
+        ]
       }
     ]
   },
@@ -49,7 +83,9 @@
       "Bash(python .claude/skills/*)",
       "Bash(python3 .claude/skills/llm-wiki/scripts/wiki_ops.py *)",
       "Bash(python .claude/scripts/*)",
-      "Bash(python .claude/skills/llm-wiki/scripts/wiki_ops.py *)"
+      "Bash(python .claude/skills/llm-wiki/scripts/wiki_ops.py *)",
+      "Bash(python3 .claude/skills/integrations/scripts/query.py *)",
+      "Bash(python .claude/skills/integrations/scripts/query.py *)"
     ]
   }
 }

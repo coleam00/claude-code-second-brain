@@ -1,13 +1,16 @@
 ---
 name: memory-lint
-description: Health-check the memory vault - broken links, pages missing from the MEMORY.md index, pages without both Current State and Log, duplicate or undated Current State lines, look-alike keys, finished Active Items, stale lines - and fix the safe ones. Use when Cole says "lint memory", "check my memory", "is memory healthy", "memory health check", or after a big round of edits.
+description: Health-check the whole second brain (the MEMORY.md index, the wiki's entity and how-I-work pages, and the wiki structure) - broken links, pages missing from the MEMORY.md index, pages without both Current State and Log, duplicate or undated Current State lines, look-alike keys, finished Active Items, stale lines - and fix the safe ones. Use when Cole says "lint memory", "check my memory", "is memory healthy", "memory health check", or after a big round of edits.
 ---
 
 # Memory lint
 
 ```bash
 python3 .claude/scripts/memory_lint.py
+python3 .claude/skills/llm-wiki/scripts/wiki_ops.py lint
 ```
+
+The first checks the index and every page that keeps state; the second checks the wiki's structure (links, frontmatter, orphans, unprocessed raw sources) and lists flagged contradictions for Cole.
 
 It checks structure, not truth. **This skill stays structural:** report what the script prints and fix only the findings in the table below. Don't go reading daily logs to audit facts, and don't change any Current State value because you think it's out of date; checking memory against the logs is the job of `reflect` (and a weekly review). If you happen to notice something stale, mention it in one line and leave it.
 

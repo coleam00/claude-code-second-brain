@@ -1,7 +1,9 @@
 """Memory lint: is the memory still well-formed?
 
 Checks structure, not truth (truth is what the review and reflection are for):
-  ERRORS       broken [[links]], pages missing from the MEMORY.md index, pages without both
+  Covers Memory/ plus the wiki pages that keep state (Wiki/entities/, and Wiki/concepts/ pages
+  with a ## Current State).
+  ERRORS       broken [[links]], state pages missing from the MEMORY.md index, pages without both
                sections, two Current State lines for one key, undated Current State lines
   WARNINGS     orphan pages, Active Items that say they're finished, Current State lines
                untouched for 30+ days, look-alike keys, missing frontmatter
@@ -21,7 +23,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import freshness  # noqa: E402
-from shared import MEMORY, frontmatter, now, read  # noqa: E402
+from shared import CONCEPTS, ENTITIES, MEMORY, ROOT, WIKI, frontmatter, now, read  # noqa: E402
 
 LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]")
 TERMINAL_RE = re.compile(r"\b(COMPLETE|COMPLETED|DELIVERED|PUBLISHED|SHIPPED|RESOLVED)\b")
@@ -31,22 +33,30 @@ INDEX_FILES = ("MEMORY.md", "SOUL.md", "USER.md", "core-memories.md", "HEARTBEAT
 
 
 def all_pages() -> list[Path]:
-    return sorted(p for p in MEMORY.rglob("*.md") if ".obsidian" not in p.parts)
+    """Memory/ plus the wiki pages that keep state (entities, and concepts with a Current State)."""
+    memory = sorted(p for p in MEMORY.rglob("*.md") if ".obsidian" not in p.parts)
+    return memory + [p for p in freshness.memory_pages(MEMORY) if p.is_relative_to(WIKI)]
 
 
-def link_targets(pages: list[Path]) -> set[str]:
+def link_targets() -> set[str]:
+    """Every note in the vault a [[link]] can resolve to, by name or by folder path."""
     names = set()
-    for p in pages:
-        rel = p.relative_to(MEMORY).with_suffix("").as_posix()
-        names.add(rel)
-        names.add(p.stem)
+    for base in (MEMORY, WIKI):
+        for p in base.rglob("*.md"):
+            names.add(p.stem)
+            names.add(p.relative_to(base).with_suffix("").as_posix())
+            names.add(p.relative_to(ROOT).with_suffix("").as_posix())
     return names
+
+
+def structured_pages() -> list[Path]:
+    return [p for p in freshness.memory_pages(MEMORY) if p.is_relative_to(WIKI)]
 
 
 def run(fix: bool = False) -> int:
     today = now().date()
     pages = all_pages()
-    targets = link_targets(pages)
+    targets = link_targets()
     errors: list[str] = []
     warnings: list[str] = []
     suggestions: list[str] = []
@@ -54,7 +64,7 @@ def run(fix: bool = False) -> int:
     index_text = read(MEMORY / "MEMORY.md")
 
     for p in pages:
-        rel = p.relative_to(MEMORY).as_posix()
+        rel = p.relative_to(ROOT).as_posix()
         text = INLINE_CODE_RE.sub("", read(p))  # links inside inline code are examples, not links
         for target in LINK_RE.findall(text):
             t = target.strip()
@@ -66,11 +76,10 @@ def run(fix: bool = False) -> int:
             elif stem in inbound and stem != p.stem:
                 inbound[stem] += 1
 
-    structured = [p for p in pages if p.parent.name in ("entities", "topics")]
-    for p in structured:
-        rel = p.relative_to(MEMORY).as_posix()
+    for p in structured_pages():
+        rel = p.relative_to(ROOT).as_posix()
         text = read(p)
-        if f"[[{p.stem}]]" not in index_text and f"[[{rel[:-3]}]]" not in index_text:
+        if f"[[{p.stem}]]" not in index_text:
             errors.append(f"Missing index entry: {rel} not listed in MEMORY.md")
         if not freshness.has_section(text, "Current State") or not freshness.has_section(text, "Log"):
             errors.append(f"Half-migrated page: {rel} needs both ## Current State and ## Log")
@@ -82,13 +91,13 @@ def run(fix: bool = False) -> int:
             warnings.append(f"{rel} has 0 inbound links (orphan)")
 
     for p in freshness.memory_pages(MEMORY):
-        rel = p.relative_to(MEMORY).as_posix()
+        rel = p.relative_to(ROOT).as_posix()
         text = read(p)
         for f in freshness.check_page(text, rel, today):
             msg = f"{rel}:{f.line} {f.message}"
             {"error": errors, "warn": warnings, "info": suggestions}[f.level].append(msg)
-        if p.parent.name == "topics":
-            continue  # topic pages hold standing rules; age alone does not make a rule stale
+        if p.parent == CONCEPTS:
+            continue  # how-I-work pages hold standing rules; age alone does not make a rule stale
         stale = [e for e in freshness.current_state(text, today) if e.key and e.date and (today - e.date).days >= STALE_DAYS]
         if stale:
             ex = ", ".join(f'"{e.key}" ({(today - e.date).days}d)' for e in stale[:3])
@@ -103,11 +112,11 @@ def run(fix: bool = False) -> int:
     fixed = 0
     if fix:
         for msg in list(errors):
-            m = re.match(r"Missing index entry: (entities|topics)/(.+)\.md", msg)
+            m = re.match(r"Missing index entry: Wiki/(entities|concepts)/(.+)\.md", msg)
             if not m:
                 continue
-            heading = "## Entity Pages" if m.group(1) == "entities" else "## Topic Pages"
-            page = MEMORY / m.group(1) / f"{m.group(2)}.md"
+            heading = "## Wiki Pages: Entities" if m.group(1) == "entities" else "## Wiki Pages: How I Work"
+            page = WIKI / m.group(1) / f"{m.group(2)}.md"
             title = frontmatter(read(page)).get("title", m.group(2)).strip("\"'")
             text = read(MEMORY / "MEMORY.md")
             sec = re.search(rf"^{re.escape(heading)}[ \t]*\n(.*?)(?=^## |\Z)", text, re.S | re.M)
@@ -124,7 +133,8 @@ def run(fix: bool = False) -> int:
 
     print(f"Memory Lint Report ({today.isoformat()})")
     print("=" * 40)
-    print(f"Pages checked: {len(pages)}  (entities: {len(list((MEMORY / 'entities').glob('*.md')))}, topics: {len(list((MEMORY / 'topics').glob('*.md')))}, daily logs: {len(list((MEMORY / 'daily').glob('*.md')))})")
+    n_concepts = sum(1 for p in structured_pages() if p.parent == CONCEPTS)
+    print(f"Pages checked: {len(pages)}  (wiki entities: {len(list(ENTITIES.glob('*.md')))}, how-I-work concepts: {n_concepts}, daily logs: {len(list((MEMORY / 'daily').glob('*.md')))})")
     for title, items, mark in (("ERRORS (must fix)", errors, "!"), ("WARNINGS (should review)", warnings, "*"), ("SUGGESTIONS", suggestions, ">")):
         print(f"\n{title}:")
         print("\n".join(f"  {mark} {i}" for i in items) if items else "  none")

@@ -8,31 +8,10 @@
   "collapse-color-groups": false,
   "colorGroups": [
     {
-      "query": "path:Memory/entities",
+      "query": "path:Wiki/entities",
       "color": {
         "a": 1,
         "rgb": 14251863
-      }
-    },
-    {
-      "query": "path:Memory/topics",
-      "color": {
-        "a": 1,
-        "rgb": 13215850
-      }
-    },
-    {
-      "query": "path:Memory/daily",
-      "color": {
-        "a": 1,
-        "rgb": 9080728
-      }
-    },
-    {
-      "query": "file:MEMORY OR file:SOUL OR file:USER OR file:core-memories",
-      "color": {
-        "a": 1,
-        "rgb": 10260433
       }
     },
     {
@@ -43,10 +22,31 @@
       }
     },
     {
-      "query": "path:Wiki/sources",
+      "query": "path:Wiki/sources OR path:Wiki/raw",
       "color": {
         "a": 1,
         "rgb": 8366218
+      }
+    },
+    {
+      "query": "path:Memory/daily",
+      "color": {
+        "a": 1,
+        "rgb": 9080728
+      }
+    },
+    {
+      "query": "path:Memory/drafts",
+      "color": {
+        "a": 1,
+        "rgb": 13215850
+      }
+    },
+    {
+      "query": "file:MEMORY OR file:SOUL OR file:USER OR file:core-memories",
+      "color": {
+        "a": 1,
+        "rgb": 10260433
       }
     }
   ],

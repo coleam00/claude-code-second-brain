@@ -1,12 +1,12 @@
 """One command line over every connection. Skills call this; it prints plain text.
 
-    python3 .claude/scripts/query.py gmail unread [--hours 72]
-    python3 .claude/scripts/query.py gmail thread <thread_id>
-    python3 .claude/scripts/query.py calendar today
-    python3 .claude/scripts/query.py calendar upcoming [--days 7]
-    python3 .claude/scripts/query.py tasks [overdue|today|soon] [--days 7]
-    python3 .claude/scripts/query.py slack recent [--hours 48]
-    python3 .claude/scripts/query.py all          # everything a check-in needs, one call
+    python3 .claude/skills/integrations/scripts/query.py gmail unread [--hours 72]
+    python3 .claude/skills/integrations/scripts/query.py gmail thread <thread_id>
+    python3 .claude/skills/integrations/scripts/query.py calendar today
+    python3 .claude/skills/integrations/scripts/query.py calendar upcoming [--days 7]
+    python3 .claude/skills/integrations/scripts/query.py tasks [overdue|today|soon] [--days 7]
+    python3 .claude/skills/integrations/scripts/query.py slack recent [--hours 48]
+    python3 .claude/skills/integrations/scripts/query.py all          # everything a check-in needs, one call
 """
 
 from __future__ import annotations
@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))  # shared.py
 from connections import calendar, gmail, slack, tasks  # noqa: E402
 from shared import now  # noqa: E402
 

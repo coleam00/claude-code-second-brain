@@ -1,6 +1,6 @@
 # MEMORY.md - Long-Term Memory Index
 
-_The index. Loaded into every session. `## Current State` holds one dated line per live thing, replaced when it changes. Follow the `-> [[link]]` to the page that owns it. Finished items move to [[2026-Q4]]._
+_The index. Loaded into every session. `## Current State` holds one dated line per live thing, replaced when it changes. Follow the `-> [[link]]` to the wiki page that owns it. Finished items move to [[2026-Q4]]._
 
 ## Current State
 - **Northwind Labs agentic engineering workshop** (2026-12-01): 2-day virtual workshop Wed 12/9 - Thu 12/10, 9:00 AM - 1:00 PM CT, 24 engineers, built on their own codebase. Proposal signed 11/24; Elena is the contact. Exercise repo due Mon 12/7. -> [[northwind-labs]]
@@ -28,7 +28,10 @@ _To-dos with a date. New items go at the TOP of Today / This Week. Each: `(Mon D
 - (Dec 5) **Nico:** Windows installer for the console, for the v0.18 notes. -> [[factory-console]]
 - (Dec 3) **Northwind:** final attendee list and repo access for the exercise build. -> [[northwind-labs]]
 
-## Entity Pages
+## Wiki Pages: Entities
+
+_People, clients and projects live in `Wiki/entities/`. The full catalog is the wiki [[index]]._
+
 
 - [[northwind-labs]] - Client: 2-day agentic engineering workshop for a 24-engineer team
 - [[harbor-analytics]] - Client: 4-hour workshop delivered 11/19, four weekly follow-up calls
@@ -39,7 +42,7 @@ _To-dos with a date. New items go at the TOP of Today / This Week. Each: `(Mon D
 - [[theo]] - Lead engineer on the factory kit
 - [[priya]] - Guest presenter, Friday workshop 12/11 (evals)
 
-## Topic Pages
+## Wiki Pages: How I Work
 
 - [[workshop-playbook]] - How workshops run: prep, run of show, replay, follow-up
 - [[content-workflow]] - How a YouTube video goes from idea to published

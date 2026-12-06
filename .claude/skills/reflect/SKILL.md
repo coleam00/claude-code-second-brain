@@ -29,8 +29,8 @@ Skip routine chatter (check-ins with nothing new, FLUSH_OK). For everything else
 2. **Something happened:** this is an EVENT. Append `- (YYYY-MM-DD) Subject: what happened` to the page's `## Log`. Never edit or delete an existing Log line.
 3. **A new to-do with a date:** add `- (Mon DD) **summary** - due <date>. -> [[page]]` at the TOP of MEMORY.md `### Today / This Week`.
 4. **A to-do that is done:** move it to `Memory/decisions/2026-Q4.md` under `## Retired` with a `_retired YYYY-MM-DD_` child line.
-5. **A new person, client or project:** create a page only if it shows up in 3+ separate files (grep the vault). Frontmatter: `title, type: entity|topic, category, tags, related, created, updated`; body: summary, `## Current State`, `## Log`, `## Related`. Add it to MEMORY.md's page list.
-6. **Knowledge from outside** (an article): not Memory. Leave it for the `llm-wiki` skill.
+5. **A new person, client or project:** create a page in `Wiki/entities/` only if it shows up in 3+ separate files (grep the vault). Frontmatter: `title, type: entity, category, tags, related, created, updated`; body: summary, `## Current State`, `## Log`, `## Related`. Add it to the wiki `index.md` (Entities) and to MEMORY.md's page list.
+6. **Something Cole read** (an article): leave it for the `llm-wiki` skill.
 
 Update each touched page's `updated:` frontmatter date.
 

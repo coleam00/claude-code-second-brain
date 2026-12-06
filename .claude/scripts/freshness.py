@@ -197,7 +197,11 @@ def check_state_drift(before: str, after: str, page: str) -> list[Finding]:
 
 
 def memory_pages(memory_dir: Path) -> list[Path]:
-    pages = [memory_dir / "MEMORY.md"]
-    for sub in ("entities", "topics"):
-        pages += sorted((memory_dir / sub).glob("*.md"))
+    """Every page that keeps state: the MEMORY.md index, every wiki entity page, and any wiki
+    concept page with a ## Current State (the how-I-work pages: workshop playbook and so on)."""
+    wiki = memory_dir.parent / "Wiki"
+    pages = [memory_dir / "MEMORY.md"] + sorted((wiki / "entities").glob("*.md"))
+    for p in sorted((wiki / "concepts").glob("*.md")):
+        if has_section(p.read_text(encoding="utf-8"), "Current State"):
+            pages.append(p)
     return [p for p in pages if p.exists()]

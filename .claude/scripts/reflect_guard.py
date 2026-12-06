@@ -18,14 +18,14 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import freshness  # noqa: E402
-from shared import MEMORY, STATE, now, read  # noqa: E402
+from shared import MEMORY, ROOT, STATE, now, read  # noqa: E402
 
 SNAP = STATE / "reflect-snapshot.json"
 
 
 def snapshot() -> int:
     STATE.mkdir(parents=True, exist_ok=True)
-    pages = {p.relative_to(MEMORY).as_posix(): read(p) for p in freshness.memory_pages(MEMORY)}
+    pages = {p.relative_to(ROOT).as_posix(): read(p) for p in freshness.memory_pages(MEMORY)}
     SNAP.write_text(json.dumps(pages), encoding="utf-8")
     print(f"Snapshot of {len(pages)} memory pages saved.")
     return 0
@@ -36,7 +36,7 @@ def check() -> int:
     findings: list[freshness.Finding] = []
     changed = 0
     for p in freshness.memory_pages(MEMORY):
-        rel = p.relative_to(MEMORY).as_posix()
+        rel = p.relative_to(ROOT).as_posix()
         after = read(p)
         old = before.get(rel, "")
         if old != after:

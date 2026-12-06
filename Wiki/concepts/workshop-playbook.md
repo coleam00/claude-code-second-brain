@@ -1,6 +1,6 @@
 ---
 title: Workshop Playbook
-type: topic
+type: concept
 tags: [workshops, process]
 related:
   - "[[community]]"

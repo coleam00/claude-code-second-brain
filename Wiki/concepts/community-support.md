@@ -1,6 +1,6 @@
 ---
 title: Community Support
-type: topic
+type: concept
 tags: [community, support, email]
 related:
   - "[[community]]"

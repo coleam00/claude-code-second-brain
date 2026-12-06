@@ -4,7 +4,7 @@ _Conventions for this wiki. Read before any ingest, query or lint._
 
 ## What goes here
 
-External knowledge only: articles, papers, talks and research Cole reads. Nothing personal and no operational decisions; those belong in `Memory/`.
+Everything Cole knows, as pages: the people, clients and projects in his work (entities), ideas and how he works (concepts), what he has read (raw sources and their summaries) and side-by-side comparisons. This is the Karpathy LLM-wiki part of the second brain. `Memory/` sits on top of it in the same folder: what is true right now (the MEMORY.md index), daily logs, drafts, and who Cole is.
 
 ## Three layers
 
@@ -18,7 +18,7 @@ External knowledge only: articles, papers, talks and research Cole reads. Nothin
 |---|---|---|
 | source | `sources/` | `YYYY-MM-DD-kebab-title.md` (same name as its raw file) |
 | concept | `concepts/` | `kebab-case-name.md` |
-| entity | `entities/` | `kebab-case-name.md` (only after 3+ mentions across sources) |
+| entity | `entities/` | `kebab-case-name.md`: a person, client, project or repo (once it shows up in 3+ separate files) |
 | comparison | `comparisons/` | `topic-a-vs-topic-b.md` |
 | overview | root | `overview.md` |
 
@@ -39,6 +39,15 @@ tags: [agents, memory]
 - Source pages add `source_url`, `author`, `publication_date`.
 - Comparison pages add `comparing: ["[[topic-a]]", "[[topic-b]]"]`.
 - Links inside frontmatter are always quoted strings, so Obsidian shows them as properties.
+
+## Pages that keep state
+
+Entity pages, and the how-I-work concept pages (workshop playbook, content workflow and so on), carry two sections:
+
+- `## Current State`: one dated line per key, `- **Key** (YYYY-MM-DD): value`, REPLACED when it changes, the old line moved verbatim to `## Log`.
+- `## Log`: append-only, `- (YYYY-MM-DD) what happened`. A hook blocks edits to existing lines.
+
+Each one is listed in `Memory/MEMORY.md` (the index loaded every session) as well as here.
 
 ## Linking
 

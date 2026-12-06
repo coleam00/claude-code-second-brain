@@ -1,14 +1,14 @@
 # Second Brain (demo copy)
 
-A copy of the second brain Cole runs every day, built the same way, with the personal details swapped for made-up ones so it can be shown on screen. Same folders, same hooks, same skills, same memory rules. The people, clients and messages are invented; the way it works is not.
+A copy of the second brain Cole runs every day, built the same way, with the personal details swapped for made-up ones so it can be shown on screen. Same pattern, same hooks, same skills, same memory rules. The people, clients and messages are invented; the way it works is not.
 
 ## What's in it
 
 | | Where |
 |---|---|
-| **Context**: two LLM wikis, index first | `Memory/` (Cole's work) and `Wiki/` (outside knowledge), both Obsidian vaults in one |
-| **Connections**: Gmail, Google Calendar, tasks, Slack | `.claude/scripts/query.py` over `.claude/scripts/connections/` |
-| **Capabilities**: skills | `.claude/skills/` - check-in, email-draft, reflect, llm-wiki, memory-lint |
+| **Context**: one folder, index first | `Wiki/` (the knowledge: entities, concepts, sources, Karpathy's LLM-wiki pattern) and `Memory/` (the layer on top: what's true now, daily logs, drafts), one Obsidian vault |
+| **Connections**: Gmail, Google Calendar, tasks, Slack | `.claude/skills/integrations/scripts/query.py` over `.claude/skills/integrations/scripts/connections/` |
+| **Capabilities**: skills, each with its own scripts | `.claude/skills/` - check-in, email-draft, reflect, llm-wiki, memory-lint, integrations |
 | **Cadence**: hooks and schedules | `.claude/settings.json` hooks; `scheduled_checkin.py`, `scheduled_reflect.py` |
 
 Read `CLAUDE.md` for how memory works (State vs Event, where every fact goes).
@@ -27,8 +27,8 @@ Open the folder as an Obsidian vault to read and fix everything by hand.
 ## Commands
 
 ```bash
-python3 .claude/scripts/query.py all                   # what a check-in sees
-python3 .claude/scripts/memory_lint.py                 # memory structure
+python3 .claude/skills/integrations/scripts/query.py all                   # what a check-in sees
+python3 .claude/scripts/memory_lint.py                 # health check of the whole brain
 python3 .claude/skills/llm-wiki/scripts/wiki_ops.py lint
 python3 .claude/hooks/session_start.py --print         # what every session loads
 python3 .claude/scripts/reset_demo.py --apply          # back to the recorded starting point

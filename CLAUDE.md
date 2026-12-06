@@ -4,34 +4,37 @@ A Claude Code project that runs Cole's memory, email, calendar and tasks. Everyt
 
 ## The core idea
 
-Two knowledge bases in the same LLM-wiki pattern: **read the index first, follow `[[wiki-links]]` to the one page you need, do the work, then write back.** The index is the search; there is no vector database.
+One folder, one knowledge base, one pattern: **read the index first, follow `[[wiki-links]]` to the one page you need, do the work, then write back.** The index is the search; there is no vector database. It is split in two only to make the parts easy to see:
 
 | | What it holds | Index (read first) |
 |---|---|---|
-| `Memory/` | Cole's work: people, clients, projects, decisions, daily logs, drafts | `Memory/MEMORY.md` |
-| `Wiki/` | Knowledge from outside: articles and research Cole ingests. Never personal | `Wiki/index.md` |
+| `Wiki/` | The knowledge, in Karpathy's LLM-wiki shape: entities (people, clients, projects, repos), concepts (ideas, and how Cole works), immutable raw sources and their summaries, comparisons | `Wiki/index.md` |
+| `Memory/` | The second-brain layer on top: what is true right now and what's due (`MEMORY.md`), daily logs, email drafts, who Cole is and how the assistant behaves | `Memory/MEMORY.md` (loaded every session) |
 
 ## Folder map
 
 | Location | Purpose | Updated by |
 |---|---|---|
-| `Memory/MEMORY.md` | THE index, loaded every session: `## Current State` first, then Active Items, page pointers, `## Log` last | reflect skill, every session |
+| `Memory/MEMORY.md` | THE index, loaded every session: `## Current State` first, then Active Items, pointers to the wiki pages, `## Log` last | reflect skill, every session |
 | `Memory/SOUL.md` | Who the assistant is and how it writes | Cole only (a hook blocks edits) |
 | `Memory/USER.md` | Cole: business, schedule, team, preferences | reflect skill |
 | `Memory/core-memories.md` | Things Cole asked to remember forever | "remember this" only |
-| `Memory/entities/` | One page per client, person or project | reflect, email-draft, check-in |
-| `Memory/topics/` | One page per recurring theme (workshops, content, factory, support) | reflect |
 | `Memory/decisions/` | Quarterly archive of finished Active Items | reflect |
 | `Memory/daily/` | One log per day: session summaries, check-ins, decisions | hooks + check-in |
 | `Memory/drafts/` | Email drafts: `active/` waiting, `sent/` (draft kept next to what Cole sent), `expired/` | email-draft |
 | `Memory/email-drafting-rules.md` | Rules learned from draft-vs-sent differences, each with its date and evidence | Cole approves each rule |
 | `Memory/HEARTBEAT.md` | The checklist every check-in follows | Cole |
-| `Memory/REPOSITORIES.md` | The codebases Cole works in | reflect |
-| `Wiki/` | `index.md`, `log.md`, `overview.md`, `SCHEMA.md`, `raw/` (immutable sources), `sources/`, `concepts/`, `comparisons/` | llm-wiki skill |
+| `Memory/REPOSITORIES.md` | The codebases Cole works in, linking to their pages in `Wiki/entities/` | reflect |
+| `Wiki/index.md` | The catalog of every wiki page. Read first on any question | llm-wiki, reflect |
+| `Wiki/entities/` | One page per person, client, project or repo, each with `## Current State` and `## Log` | reflect, email-draft, check-in |
+| `Wiki/concepts/` | Ideas from sources, plus how Cole works (workshop playbook, content workflow, factory principles, community support; these keep `## Current State` and `## Log` too) | llm-wiki, reflect |
+| `Wiki/raw/`, `Wiki/sources/` | Articles and notes Cole reads: the original, never edited, and its summary page | llm-wiki |
+| `Wiki/comparisons/` | Side-by-side pages, often filed from a question | llm-wiki |
+| `Wiki/log.md`, `overview.md`, `SCHEMA.md` | What was ingested when, the one-page synthesis, the wiki's rules | llm-wiki |
 
 ## State vs Event (how memory stays true)
 
-Every fact in `Memory/` is one of two kinds:
+Every fact in the brain is one of two kinds (MEMORY.md, entity pages, how-I-work pages):
 
 | Kind | Example | Rule |
 |---|---|---|
@@ -48,14 +51,14 @@ Every fact in `Memory/` is one of two kinds:
 1. A value that changed: the page's `## Current State` line (and the matching MEMORY.md Current State line, if there is one). Old line to `## Log`.
 2. Something that happened: the page's `## Log`, or today's daily log.
 3. A new time-sensitive to-do: TOP of `### Today / This Week` in MEMORY.md (the index is trimmed from the bottom).
-4. A new person, client or project: give it a page only once it shows up in 3+ separate files. Add it to MEMORY.md's page list.
-5. Something learned from outside (an article, a paper): the Wiki, via the llm-wiki skill. Never Memory.
+4. A new person, client or project: a page in `Wiki/entities/` only once it shows up in 3+ separate files. Add it to the wiki index and to MEMORY.md's page list.
+5. Something read (an article, a paper): ingest it with the llm-wiki skill (raw file, source page, concept pages).
 
 ## How it runs
 
 - **Hooks** (`.claude/settings.json`): `SessionStart` loads SOUL, USER, the whole Current State block, the rest of the index, core memories and today's log into every session. `SessionEnd` and `PreCompact` save a summary of the session to today's daily log. `PreToolUse` protects raw sources, SOUL.md and every `## Log`.
-- **Skills** (`.claude/skills/`): `check-in` (inbox, calendar, tasks, Slack), `email-draft`, `reflect` (promote the day into memory), `llm-wiki` (ingest, query, lint), `memory-lint`.
-- **Connections** (`.claude/scripts/query.py`): Gmail, Google Calendar, tasks and Slack behind one command line. Skills never call an API directly.
+- **Skills** (`.claude/skills/`): `check-in` (inbox, calendar, tasks, Slack), `email-draft`, `reflect` (promote the day into the pages), `llm-wiki` (ingest, query, lint), `memory-lint` (health check of the whole brain), `integrations` (the command line below). A skill keeps its own scripts in its folder.
+- **Integrations** (`.claude/skills/integrations/scripts/query.py`): Gmail, Google Calendar, tasks and Slack behind one small command line. Skills never call an API directly.
 - **Scheduled** (`.claude/scripts/scheduled_checkin.py`, `scheduled_reflect.py`): the same skills run headless on a timer.
 
 ## Commands
@@ -67,8 +70,8 @@ The working directory is always the repo root. Run each command on its own, exac
 - Never write absolute paths (`C:/Users/...`) into vault files or pages. Link notes vault-relative: `[[page]]`, a relative path, or `obsidian://open?vault=demo-second-brain&file=<path relative to the repo root>`.
 
 ```bash
-python3 .claude/scripts/query.py all                 # everything a check-in sees
-python3 .claude/scripts/memory_lint.py               # memory structure check
+python3 .claude/skills/integrations/scripts/query.py all                 # everything a check-in sees
+python3 .claude/scripts/memory_lint.py               # health check: index, pages, Current State, Logs
 python3 .claude/skills/llm-wiki/scripts/wiki_ops.py lint
 python3 .claude/hooks/session_start.py --print       # exactly what a new session loads
 ```

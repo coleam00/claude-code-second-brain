@@ -14,6 +14,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 MEMORY = ROOT / "Memory"
 WIKI = ROOT / "Wiki"
+ENTITIES = WIKI / "entities"
+CONCEPTS = WIKI / "concepts"
 DAILY = MEMORY / "daily"
 DATA = ROOT / ".claude" / "data"
 STATE = DATA / "state"

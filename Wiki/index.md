@@ -1,10 +1,33 @@
 # Wiki Index
 
-_Content catalog of all wiki pages. Updated on every ingest. Read this first on any query._
+_The catalog of every wiki page: who and what (entities), ideas and how Cole works (concepts), what he has read (sources), and side-by-sides (comparisons). Read this first, then the page._
 
 ## Overview
 
 - [[overview]] - One-page synthesis of everything in the wiki
+
+## Entities
+
+### Clients
+- [[northwind-labs]] - 2-day agentic engineering workshop for a 24-engineer team (Elena)
+- [[harbor-analytics]] - 4-hour workshop delivered 11/19, four weekly follow-up calls (Marcus)
+
+### Projects and repos
+- [[software-factory]] - The open-source software factory kit (releases, cold-setup tests)
+- [[factory-console]] - The factory's web console (map view, live runs)
+- [[community-tutor]] - The community's AI tutor, rebuilt by the factory
+- [[community]] - The paid community: Friday workshops, course modules, AMAs
+
+### People
+- [[theo]] - Lead engineer on the factory kit
+- [[priya]] - Guest presenter, Friday workshop 12/11 (evals)
+
+## Concepts: How I Work
+
+- [[workshop-playbook]] - How workshops run: prep, run of show, replay, follow-up
+- [[content-workflow]] - How a YouTube video goes from idea to published
+- [[factory-principles]] - What the factory has taught: validation first, small PRs, fallbacks
+- [[community-support]] - How member questions and access requests get handled
 
 ## Concepts
 
@@ -27,4 +50,4 @@ _Content catalog of all wiki pages. Updated on every ingest. Read this first on 
 - [[retrieval-vs-llm-wiki]] - Vector retrieval vs an LLM-maintained wiki
 
 ---
-_Last updated: 2026-12-05 | 0 entities, 6 concepts, 4 sources, 1 comparison_
+_Last updated: 2026-12-05 | 8 entities, 10 concepts, 4 sources, 1 comparison_

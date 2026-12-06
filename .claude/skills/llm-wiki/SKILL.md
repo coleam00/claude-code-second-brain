@@ -12,7 +12,7 @@ description: |
 
 Three layers: `Wiki/raw/` (immutable sources), the wiki pages (yours to write), and `Wiki/SCHEMA.md` (the rules). Navigation is `Wiki/index.md` first, then the pages. No database, no search index.
 
-External knowledge only. Anything about Cole's own work goes in `Memory/`.
+The wiki holds the knowledge: entities (people, clients, projects), concepts, sources and comparisons. Ingesting an article adds a raw file, its source page and concept pages; entity pages are kept up by `reflect` and `email-draft`. `Memory/` (the index, daily logs, drafts) sits on top in the same folder.
 
 ## Ingest
 

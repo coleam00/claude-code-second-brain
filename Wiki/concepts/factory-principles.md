@@ -1,6 +1,6 @@
 ---
 title: Factory Principles
-type: topic
+type: concept
 tags: [factory, lessons]
 related:
   - "[[software-factory]]"

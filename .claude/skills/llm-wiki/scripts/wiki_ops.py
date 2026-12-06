@@ -11,7 +11,9 @@ import re
 import sys
 from pathlib import Path
 
-WIKI = Path(__file__).resolve().parents[4] / "Wiki"
+ROOT = Path(__file__).resolve().parents[4]
+WIKI = ROOT / "Wiki"
+MEMORY = ROOT / "Memory"
 LINK_RE = re.compile(r"\[\[([^\]|#]+)(?:[#|][^\]]*)?\]\]")
 REQUIRED = ("title", "type", "created", "updated")
 FOLDERS = ("entities", "concepts", "sources", "comparisons")
@@ -29,6 +31,13 @@ def fm(text: str) -> dict[str, str]:
         return {}
     end = text.find("\n---", 3)
     return dict(re.findall(r"^([A-Za-z_]+):\s*(.*)$", text[3:end], re.M)) if end != -1 else {}
+
+
+def vault_names() -> set[str]:
+    """Wiki pages can link to Memory notes too (a daily log, a sent draft), so resolve against the whole vault."""
+    names = {p.stem for p in pages()} | {"index", "log", "overview", "SCHEMA"}
+    names |= {p.stem for p in MEMORY.rglob("*.md")}
+    return names
 
 
 def stats() -> int:
@@ -59,14 +68,18 @@ def check(page: Path, names: set[str], inbound: dict[str, int]) -> list[str]:
 
 def lint() -> int:
     all_pages = pages()
-    names = {p.stem for p in all_pages} | {"index", "log", "overview", "SCHEMA"}
+    names = vault_names()
     inbound: dict[str, int] = {}
     issues: list[str] = []
     for p in all_pages:
         issues += check(p, names, inbound)
     index_text = (WIKI / "index.md").read_text(encoding="utf-8")
     for t in LINK_RE.findall(index_text):
-        inbound[t.strip()] = inbound.get(t.strip(), 0) + 1
+        inbound[t.strip().split("/")[-1]] = inbound.get(t.strip().split("/")[-1], 0) + 1
+    for m in MEMORY.rglob("*.md"):  # MEMORY.md and the logs point into the wiki
+        for t in LINK_RE.findall(m.read_text(encoding="utf-8")):
+            stem = t.strip().split("/")[-1]
+            inbound[stem] = inbound.get(stem, 0) + 1
     for p in all_pages:
         if p.stem != "overview" and inbound.get(p.stem, 0) == 0:
             issues.append(f"ORPHAN PAGE          {p.relative_to(WIKI).as_posix()}: no inbound links")
@@ -88,8 +101,7 @@ def lint() -> int:
 
 def validate(rel: str) -> int:
     p = WIKI / rel
-    names = {x.stem for x in pages()} | {"index", "log", "overview", "SCHEMA"}
-    issues = check(p, names, {})
+    issues = check(p, vault_names(), {})
     print("\n".join(issues) if issues else f"{rel}: OK")
     return 1 if issues else 0
 

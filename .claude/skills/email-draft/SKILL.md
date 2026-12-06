@@ -13,9 +13,9 @@ Read `Memory/email-drafting-rules.md`. Every rule is binding. SOUL.md is already
 
 ## 2. Read everything about this email
 
-1. The whole thread: `python3 .claude/scripts/query.py gmail thread <thread_id>`.
-2. Who it is: find the sender or company in MEMORY.md, follow `-> [[page]]`, read its `## Current State` (the truth) and `## Log` (the history). Check `Memory/topics/community-support.md` for member questions.
-3. Any date or time you're about to write: check `python3 .claude/scripts/query.py calendar upcoming --days 14` and the tasks. If the newest daily log changed a date, use the newer one and say so to Cole.
+1. The whole thread: `python3 .claude/skills/integrations/scripts/query.py gmail thread <thread_id>`.
+2. Who it is: find the sender or company in MEMORY.md, follow `-> [[page]]`, read its `## Current State` (the truth) and `## Log` (the history). Check [[community-support]] (`Wiki/concepts/community-support.md`) for member questions.
+3. Any date or time you're about to write: check `python3 .claude/skills/integrations/scripts/query.py calendar upcoming --days 14` and the tasks. If the newest daily log changed a date, use the newer one and say so to Cole.
 4. Anything only Cole can answer (a price, a yes/no he hasn't made): write `[[NEEDS: what]]` in the draft rather than guessing.
 
 ## 3. Write the draft file
