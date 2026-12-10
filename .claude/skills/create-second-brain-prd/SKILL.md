@@ -29,8 +29,8 @@ instead of inventing it.
    - `${CLAUDE_SKILL_DIR}/example-my-second-brain-requirements.md` shows a finished one.
 
 2. **Load the blueprint.** Read `${CLAUDE_SKILL_DIR}/references/architecture-reference.md`. If the reference repo
-   is on disk (this skill is inside it, or the user cloned it), also open the files that reference lists for each
-   phase, so the PRD can name real files and real patterns. If not, link to them on GitHub.
+   is on disk (this skill is inside it, or the user cloned it), READ the files that reference lists for each phase
+   before writing that phase, and only claim what they actually do (name a file as an example only after opening it). If not, link to them on GitHub.
 
 3. **Research their stack.** For every platform they picked (email, calendar, tasks, chat, CRM, and so on), look up
    on the web: auth method, the library to use, the endpoints their top tasks need, rate limits and gotchas. Also
@@ -51,13 +51,15 @@ it follows: **Context** (memory), **Connections** (their platforms), **Capabilit
 - Create the project folder they chose, with `CLAUDE.md` at the root (what the project is, the folder map, the
   State vs Event rules, where a new fact goes, every command, and a "Completed phases" list). Every later phase
   ends by updating it.
-- **The wiki** (`<Vault>/Wiki/`), the LLM wiki pattern from https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f:
+- Paths below are relative to their project folder (the folder is the vault).
+- **The wiki** (`Wiki/`), the LLM wiki pattern from https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f:
   `raw/` (sources exactly as saved, never edited), `sources/` (one summary page per raw file), `entities/`
-  (people, clients, projects, repos: pick folders from their memory categories), `concepts/` (ideas, and "how I
+  (people, clients, projects, repos: ONE flat folder, the kind in a `type:` frontmatter field taken from their memory
+  categories; the reference lint and reflect scripts scan `entities/*.md`, not subfolders), `concepts/` (ideas, and "how I
   work" pages), `comparisons/`, plus `index.md` (the catalog, one line and a `[[link]]` per page, read first),
   `log.md` (append-only record of every ingest), `overview.md` (one-page synthesis) and `SCHEMA.md` (the wiki's
   rules).
-- **The memory layer** (`<Vault>/Memory/`): `MEMORY.md` (the index loaded every session: `## Current State` first,
+- **The memory layer** (`Memory/`): `MEMORY.md` (the index loaded every session: `## Current State` first,
   then Active Items, then pointers to the wiki pages, `## Log` last), `SOUL.md` (how the assistant behaves and
   writes, edited only by the user), `USER.md` (who they are, their business, priorities, accounts), `core-memories.md`,
   `daily/` (one log per day), and `drafts/` (`active/`, `sent/`, `expired/`) if they want drafting.
@@ -77,11 +79,13 @@ it follows: **Context** (memory), **Connections** (their platforms), **Capabilit
   runs over a character budget.
 - `SessionEnd` and `PreCompact`: hand the transcript to a detached background process that summarizes the session
   with headless Claude (`claude -p`, or the Agent SDK) and appends the decisions and facts to today's daily log.
-  Set an env var such as `CLAUDE_INVOKED_BY` in that process and skip the hooks when it's set, so a summary never
-  triggers another summary.
+  Recursion guard: the summarizer and every scheduled run set `SECOND_BRAIN_NO_FLUSH=1`, and the flush hooks exit
+  when it's set, so a summary never triggers another summary (exactly as `_flush_common.py`,
+  `memory_flush.py` and `scheduled_*.py` in the reference repo do).
 - `PreToolUse` guard: raw sources can't be edited, SOUL.md can't be edited by the agent, and existing `## Log`
   lines can't be changed or deleted.
-- File locking for anything several processes append to (daily logs).
+- Daily-log writes are single short appends (`.claude/scripts/daily_log.py`, `shared.append_to_daily_log`), which is
+  enough on one machine. The reference repo has no file locking; only add it if they run several writers on a server.
 - Complexity: Medium.
 
 **Phase 3: Connections (their top 3 integrations first).**

@@ -28,6 +28,23 @@ TZ_NAME = os.environ.get("SECOND_BRAIN_TZ", "America/Chicago")
 DAILY_LOG_HEADER = "# Daily Log: {date}\n\n"
 
 
+def demo_now() -> str:
+    """DEMO_NOW from the environment, else from .claude/settings.json "env" (so commands run in a plain
+    terminal see the same day as Claude Code sessions)."""
+    if os.environ.get("DEMO_NOW"):
+        return os.environ["DEMO_NOW"]
+    try:
+        import json
+
+        return json.loads((ROOT / ".claude" / "settings.json").read_text(encoding="utf-8")).get("env", {}).get("DEMO_NOW", "")
+    except Exception:
+        return ""
+
+
+def is_pinned() -> bool:
+    return bool(demo_now())
+
+
 def now() -> datetime:
     """Local time. DEMO_NOW pins the clock (the demo sets it in .claude/settings.json so its made-up week
     looks current; delete it there when the brain is yours):
@@ -39,7 +56,7 @@ def now() -> datetime:
         real = datetime.now(ZoneInfo(TZ_NAME)).replace(tzinfo=None)
     except Exception:
         real = datetime.now()
-    pinned = os.environ.get("DEMO_NOW")
+    pinned = demo_now()
     if pinned:
         if "T" in pinned:
             return datetime.fromisoformat(pinned)

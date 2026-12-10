@@ -25,7 +25,7 @@ def everything() -> str:
     t = now()
     parts = [
         f"# Check-in data ({t:%A %b} {t.day}, {t:%H:%M})",
-        f"## Email (Gmail)\nUnread: {gmail.unread_count()}\n{gmail.format_emails(gmail.list_unread_email(72))}",
+        f"## Email (Gmail)\nUnread in the last 72 hours: {len(gmail.list_unread_email(72))}\n{gmail.format_emails(gmail.list_unread_email(72))}",
         f"## Calendar (Google Calendar, today + next 7 days)\n{calendar.format_events(calendar.upcoming_events(7))}",
         "## Tasks\n"
         f"### Overdue (due date already passed)\n{tasks.format_tasks(tasks.overdue())}\n"

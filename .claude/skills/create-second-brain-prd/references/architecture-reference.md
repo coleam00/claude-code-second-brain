@@ -30,7 +30,7 @@ pages on top of raw sources it never edits.
 | Path | Holds |
 |---|---|
 | `Wiki/index.md` | The catalog: every page, one line each, by type. Read first on any question |
-| `Wiki/entities/` | One page per person, client, project or repo (Current State + Log) |
+| `Wiki/entities/` | One page per person, client, project or repo (Current State + Log), one flat folder |
 | `Wiki/concepts/` | Ideas from sources, and "how I work" pages (workshop playbook, content workflow) |
 | `Wiki/raw/` | Articles and notes exactly as saved. Never edited (a hook enforces it) |
 | `Wiki/sources/` | One summary page per raw file, linking the concepts it touches |
@@ -83,8 +83,8 @@ Parser and checks: `.claude/scripts/freshness.py`, `.claude/scripts/memory_lint.
 | (background) | Headless `claude -p` with no tools turns it into bullets in today's daily log, or `FLUSH_OK` | `.claude/scripts/memory_flush.py` |
 | `PreToolUse` | Blocks edits to `Wiki/raw/`, `Memory/SOUL.md`, and to existing `## Log` lines | `.claude/hooks/protect_files.py` |
 
-Recursion guard: the summarizer sets an env var that makes the flush hooks skip, so a summary session never
-triggers another summary. Shared paths and the daily-log append live in `.claude/scripts/shared.py` and
+Recursion guard: the summarizer and the scheduled scripts set `SECOND_BRAIN_NO_FLUSH=1`, which makes the flush hooks
+skip, so a summary session never triggers another summary. Daily-log appends are plain appends (no file locking). Shared paths and the daily-log append live in `.claude/scripts/shared.py` and
 `daily_log.py`.
 
 ## Connections (`.claude/skills/integrations/`)

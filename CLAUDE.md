@@ -60,7 +60,7 @@ Every fact in the brain is one of two kinds (MEMORY.md, entity pages, how-I-work
 - **Skills** (`.claude/skills/`): `check-in` (inbox, calendar, tasks, Slack), `email-draft`, `reflect` (promote the day into the pages), `llm-wiki` (ingest, query, lint), `memory-lint` (health check of the whole brain), `integrations` (the command line below), `weekly-review` (one HTML page in `reviews/`: what changed, what's stale, what clashes), `create-second-brain-prd` (a build plan for someone's own second brain, modeled on this repo). A skill keeps its own scripts in its folder.
 - **Integrations** (`.claude/skills/integrations/scripts/query.py`): Gmail, Google Calendar, tasks and Slack behind one small command line. Skills never call an API directly.
 - **Scheduled** (`.claude/scripts/scheduled_checkin.py`, `scheduled_reflect.py`): the same skills run headless on a timer. Routines (cloud scheduled tasks) run skills from this repo too, like `weekly-review` every Friday.
-- **Today's date**: `DEMO_NOW` in `.claude/settings.json` pins the clock to Sun 2026-12-06, the end of the week this demo's notes describe. `shared.now()` and every script use it. Treat that date as today.
+- **Today's date**: `DEMO_NOW` in `.claude/settings.json` pins the clock to Sun 2026-12-06, the end of the week this demo's notes describe. `shared.now()` and every script use it (also from a plain terminal). That date is today for every answer, note and log line; the real-world date in Claude Code's own environment does not apply, so never run `date` and never call something overdue because of it.
 
 ## Commands
 

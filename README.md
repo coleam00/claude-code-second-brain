@@ -41,7 +41,8 @@ Trust the folder when asked (that's what lets the hooks load the memory). Then t
 - "Run the check-in" (reads the inbox, calendar, tasks and Slack, flags conflicts, drafts replies)
 - `/weekly-review` (the skill I built live in the video: one HTML page of what changed, what's stale, what clashes)
 - "What does the wiki say about how far an index scales?"
-- "Lint memory"
+- "Lint memory" (checks structure: links, index entries, one dated line per key; stale facts are what the check-in,
+  reflect and the weekly review catch)
 
 Good to know:
 - **The demo lives on Sun Dec 6, 2026,** the day the video was recorded. `DEMO_NOW` in `.claude/settings.json` pins
@@ -49,6 +50,8 @@ Good to know:
 - **A few problems are planted on purpose** for the check-in and the weekly review to find: the Northwind workshop
   moved but its Current State line still has the old dates, two commitments clash on Tue 12/8, a replay that was
   due 12/4 was never posted, and a new wiki source contradicts an older page.
+- **Running it headless (`claude -p`) or on a timer:** the project's permission list only applies once you've trusted
+  the folder in an interactive session (or pass `--allowedTools`, as `.claude/scripts/scheduled_*.py` do).
 - **Every session that ends saves a summary** to today's daily log with a short background `claude -p` call on your
   account. Set `SECOND_BRAIN_NO_FLUSH=1` to turn that off.
 - Open the folder as a vault in Obsidian to read and edit everything by hand.
@@ -65,9 +68,9 @@ integrations, your skills, and the schedules, each phase pointing at the files h
 say "build phase 1" and keep going.
 
 **Or make this one yours.** Fill in `Memory/USER.md` (you, your work, your tone) and `Memory/SOUL.md` (how it
-should behave), clear out the made-up pages in `Wiki/` and `Memory/`, delete `DEMO_NOW` from
-`.claude/settings.json`, set `SECOND_BRAIN_TZ` to your timezone, swap "Cole" for your name in the skills, and
-connect your accounts (see "Going live" in `.claude/skills/integrations/SKILL.md`).
+should behave), clear out the made-up pages in `Wiki/` and `Memory/`, delete `DEMO_NOW` and add `"SECOND_BRAIN_TZ": "<your IANA timezone>"` in the `env` block of
+`.claude/settings.json`, swap "Cole" for your name (`grep -rl Cole CLAUDE.md .claude` lists the files: CLAUDE.md,
+the skills and a few scripts, including the email sign-off in `check_draft.py`), and connect your accounts (see "Going live" in `.claude/skills/integrations/SKILL.md`).
 
 **Run it on a schedule.** Push your vault to a private GitHub repo and create a routine (desktop app: Code tab,
 Scheduled, New task, pick the cloud; or `/schedule` in the terminal) with a prompt like "Run the weekly-review skill,

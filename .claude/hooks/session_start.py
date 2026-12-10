@@ -25,7 +25,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from shared import DAILY, MEMORY, WIKI, daily_log_path, now, read, strip_frontmatter  # noqa: E402
+from shared import is_pinned, DAILY, MEMORY, WIKI, daily_log_path, now, read, strip_frontmatter  # noqa: E402
 
 PART_BUDGET = 9_000          # under Claude Code's 10,000-char inline limit, with headroom
 MAX_DAILY_LOG_LINES = 40
@@ -102,7 +102,11 @@ def parts() -> dict[int, list[dict]]:
     current_state, rest_of_index = split_current_state(read(MEMORY / "MEMORY.md"))
     return {
         1: [
-            {"label": "Today", "body": f"{t:%A}, {t:%B} {t.day}, {t.year} ({t:%H:%M}). Cole's second brain context loads in 4 parts; this is part 1.", "priority": 0},
+            {"label": "Today", "body": f"{t:%A}, {t:%B} {t.day}, {t.year} ({t:%H:%M}). Cole's second brain context loads in 4 parts; this is part 1."
+             + (f" THIS IS A DEMO FROZEN ON {t:%A} {t:%B} {t.day}, {t.year}: that is today for every answer, note and log line."
+                " The date in Claude Code's own environment/system prompt is the real-world date and does NOT apply here."
+                " Never run `date` or `Get-Date`, and never call anything late, overdue or past because of the real date." if is_pinned() else ""),
+             "priority": 0},
             {"label": "Soul", "body": strip_frontmatter(read(MEMORY / "SOUL.md")).strip(), "priority": 0},
             {"label": "Long-Term Memory: Current State", "body": current_state, "priority": 0},
         ],

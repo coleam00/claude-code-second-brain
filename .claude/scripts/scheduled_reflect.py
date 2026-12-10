@@ -5,6 +5,7 @@
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -24,7 +25,9 @@ def main() -> int:
     result = subprocess.run(
         [claude, "-p", prompt, "--permission-mode", "acceptEdits",
          "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python3 .claude/scripts/*),Bash(python3 .claude/skills/*),Bash(python .claude/scripts/*),Bash(python .claude/skills/*)"],
-        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", timeout=1800,
+        cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
+        env={**os.environ, "SECOND_BRAIN_NO_FLUSH": "1"},  # the run logs itself; no extra session summary
+        timeout=1800,
     )
     sys.stdout.reconfigure(encoding="utf-8")
     print(result.stdout.strip() or result.stderr.strip())
