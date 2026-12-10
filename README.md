@@ -22,6 +22,42 @@ Help me download the second brain skill from https://github.com/coleam00/claude-
 It gets the skill, asks you a few questions (what you do, the apps you work in, what you want off your plate), writes
 your build plan, and then builds your second brain with you one phase at a time, starting with the memory.
 
+Want to do it by hand? Follow [For your agent](#for-your-agent-set-up-their-second-brain) yourself: it's written as a
+checklist.
+
+## What's in here
+
+| What | Where | What it gives you |
+|---|---|---|
+| **create-second-brain-prd** skill | [`.claude/skills/create-second-brain-prd/`](.claude/skills/create-second-brain-prd/SKILL.md) | Interviews you and writes a phased build plan for your own second brain, every phase pointing at the files here that already do that job |
+| **The working second brain** | `Wiki/`, `Memory/`, `.claude/` | My second brain with made-up people and clients: its memory, hooks and skills (check-in, email-draft, reflect, llm-wiki, memory-lint, integrations, and weekly-review, built live in the video) |
+
+## How it works
+
+| | What it is | Here |
+|---|---|---|
+| **Context** | The memory: an [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) of people, clients, projects and ideas, plus a memory layer for what's true right now, daily logs and drafts | `Wiki/`, `Memory/` |
+| **Connections** | Email, calendar, tasks and chat through one small command line (drafts, never sends) | `.claude/skills/integrations/` |
+| **Capabilities** | Skills: how each job gets done, each with its own scripts | `.claude/skills/` |
+| **Cadence** | Hooks load memory into every session and save what happened; routines run skills on a schedule | `.claude/settings.json`, `.claude/scripts/` |
+
+Every session starts with the indexes loaded, so the agent follows one link to the page it needs. And every page keeps
+one dated line per thing that changes (replaced when it changes) plus an append-only Log, which is what keeps it from
+answering with stale facts. The full rules are in [`CLAUDE.md`](CLAUDE.md).
+
+## Try the working second brain
+
+```bash
+git clone https://github.com/coleam00/claude-code-second-brain.git
+cd claude-code-second-brain
+claude
+```
+
+Trust the folder when asked, then try "Who's Priya and what does she need from me?", "Run the check-in" or
+`/weekly-review`. Needs [Claude Code](https://code.claude.com) and Python 3.10+.
+
+---
+
 ## For your agent: set up their second brain
 
 You are setting this up **for** the person. Do every step yourself and check it worked before the next. Ask them only
@@ -56,36 +92,7 @@ twice, stop and tell them why.
    (Northwind workshop dates that moved, a Tue 12/8 clash, an overdue replay, a wiki contradiction); every session
    that ends saves a short summary with a background `claude -p` call (`SECOND_BRAIN_NO_FLUSH=1` turns it off).
 
-## What's in here
-
-| What | Where | What it gives you |
-|---|---|---|
-| **create-second-brain-prd** skill | [`.claude/skills/create-second-brain-prd/`](.claude/skills/create-second-brain-prd/SKILL.md) | Interviews you and writes a phased build plan for your own second brain, every phase pointing at the files here that already do that job |
-| **The working second brain** | `Wiki/`, `Memory/`, `.claude/` | My second brain with made-up people and clients: its memory, hooks and skills (check-in, email-draft, reflect, llm-wiki, memory-lint, integrations, and weekly-review, built live in the video) |
-
-## How it works
-
-| | What it is | Here |
-|---|---|---|
-| **Context** | The memory: an [LLM wiki](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f) of people, clients, projects and ideas, plus a memory layer for what's true right now, daily logs and drafts | `Wiki/`, `Memory/` |
-| **Connections** | Email, calendar, tasks and chat through one small command line (drafts, never sends) | `.claude/skills/integrations/` |
-| **Capabilities** | Skills: how each job gets done, each with its own scripts | `.claude/skills/` |
-| **Cadence** | Hooks load memory into every session and save what happened; routines run skills on a schedule | `.claude/settings.json`, `.claude/scripts/` |
-
-Every session starts with the indexes loaded, so the agent follows one link to the page it needs. And every page keeps
-one dated line per thing that changes (replaced when it changes) plus an append-only Log, which is what keeps it from
-answering with stale facts. The full rules are in [`CLAUDE.md`](CLAUDE.md).
-
-## Try the working second brain
-
-```bash
-git clone https://github.com/coleam00/claude-code-second-brain.git
-cd claude-code-second-brain
-claude
-```
-
-Trust the folder when asked, then try "Who's Priya and what does she need from me?", "Run the check-in" or
-`/weekly-review`. Needs [Claude Code](https://code.claude.com) and Python 3.10+.
+---
 
 ## License
 
