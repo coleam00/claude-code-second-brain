@@ -1,6 +1,6 @@
 """Google Calendar.
 
-live:    reads ONE calendar (the demo calendar id in connections.json) through the Google
+live:    reads ONE calendar (`calendar_id` in .claude/data/connections.local.json) through the Google
          Calendar API, with an OAuth token in .claude/data/secrets/google_token.json.
 fixture: fixtures/calendar.json (the same events, made up).
 """
@@ -10,10 +10,10 @@ from __future__ import annotations
 import json
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from . import SECRETS, backend, fixture, settings
-from shared import now
+from shared import TZ_NAME, now
 
 API = "https://www.googleapis.com/calendar/v3"
 
@@ -22,7 +22,7 @@ def _access_token() -> str:
     path = SECRETS / "google_token.json"
     tok = json.loads(path.read_text(encoding="utf-8"))
     expiry = tok.get("expiry")
-    if tok.get("token") and expiry and datetime.fromisoformat(expiry.replace("Z", "")) > datetime.utcnow() + timedelta(minutes=2):
+    if tok.get("token") and expiry and datetime.fromisoformat(expiry.replace("Z", "")) > datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(minutes=2):
         return tok["token"]
     body = urllib.parse.urlencode({
         "client_id": tok["client_id"], "client_secret": tok["client_secret"],
@@ -31,7 +31,7 @@ def _access_token() -> str:
     with urllib.request.urlopen(urllib.request.Request(tok.get("token_uri", "https://oauth2.googleapis.com/token"), data=body), timeout=15) as r:
         fresh = json.loads(r.read())
     tok["token"] = fresh["access_token"]
-    tok["expiry"] = (datetime.utcnow() + timedelta(seconds=fresh.get("expires_in", 3600))).isoformat()
+    tok["expiry"] = (datetime.now(timezone.utc).replace(tzinfo=None) + timedelta(seconds=fresh.get("expires_in", 3600))).isoformat()
     path.write_text(json.dumps(tok, indent=2), encoding="utf-8")
     return tok["token"]
 
@@ -45,11 +45,19 @@ def api(method: str, path: str, params: dict | None = None, body: dict | None = 
     return json.loads(raw) if raw else {}
 
 
+def _rfc3339(t: datetime) -> str:
+    try:
+        from zoneinfo import ZoneInfo
+        return t.replace(tzinfo=ZoneInfo(TZ_NAME)).isoformat()
+    except Exception:
+        return t.astimezone().isoformat()  # the machine's local offset
+
+
 def _live(start: datetime, end: datetime) -> list[dict]:
     cal = settings("calendar")["calendar_id"]
     res = api("GET", f"/calendars/{urllib.parse.quote(cal)}/events", {
-        "timeMin": start.isoformat() + "-06:00", "timeMax": end.isoformat() + "-06:00",
-        "singleEvents": "true", "orderBy": "startTime", "timeZone": "America/Chicago", "maxResults": 100,
+        "timeMin": _rfc3339(start), "timeMax": _rfc3339(end),
+        "singleEvents": "true", "orderBy": "startTime", "timeZone": TZ_NAME, "maxResults": 100,
     })
     events = []
     for e in res.get("items", []):

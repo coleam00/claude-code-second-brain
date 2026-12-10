@@ -1,6 +1,6 @@
-"""Tasks (the task list).
+"""Tasks (Asana in this demo; swap this file for Linear, Todoist, Jira and so on).
 
-live:    reads ONE project (project_gid in connections.local.json) through the task list's API,
+live:    reads ONE Asana project (project_gid in connections.local.json) through the Asana API,
          with a token in .claude/data/secrets/tasks.json.
 fixture: fixtures/tasks.json (the same tasks, made up).
 

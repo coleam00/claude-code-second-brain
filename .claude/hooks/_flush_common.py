@@ -91,7 +91,7 @@ def spawn_detached(args: list[str]) -> None:
 
 
 def run(event: str) -> int:
-    if os.environ.get("CLAUDE_CODE_REMOTE") or os.environ.get("DEMO_SKIP_FLUSH"):
+    if os.environ.get("CLAUDE_CODE_REMOTE") or os.environ.get("SECOND_BRAIN_NO_FLUSH"):
         return 0  # cloud sessions (routines) have nobody to flush for, and no machine to keep it on
     try:
         payload = read_payload()

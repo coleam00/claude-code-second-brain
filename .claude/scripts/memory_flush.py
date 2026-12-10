@@ -51,12 +51,7 @@ def summarize(context: str, event: str) -> str:
     prompt = PROMPT.format(event_phrase=phrase, today=today, context=context[-15_000:])
     import os
 
-    env = {**os.environ, "DEMO_SKIP_FLUSH": "1"}  # the flush's own session must not flush
-    # Claude Code doesn't pass its login to hooks. FLUSH_ACCOUNT_VAR names an env var holding
-    # an OAuth token to use instead (e.g. a second account); otherwise the machine's login is used.
-    account_var = os.environ.get("FLUSH_ACCOUNT_VAR")
-    if account_var and os.environ.get(account_var):
-        env["CLAUDE_CODE_OAUTH_TOKEN"] = os.environ[account_var]
+    env = {**os.environ, "SECOND_BRAIN_NO_FLUSH": "1"}  # the flush's own session must not flush
     result = subprocess.run(
         [claude, "-p", "--model", "sonnet", "--tools", "", "--setting-sources", "", "--no-session-persistence"],
         input=prompt,

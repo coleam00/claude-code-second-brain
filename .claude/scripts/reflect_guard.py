@@ -53,4 +53,7 @@ def check() -> int:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
-    raise SystemExit({"snapshot": snapshot, "check": check}[sys.argv[1] if len(sys.argv) > 1 else "check"]())
+    cmd = sys.argv[1] if len(sys.argv) > 1 else "check"
+    if cmd not in ("snapshot", "check"):
+        print(__doc__.strip()); raise SystemExit(0 if cmd in ("-h", "--help") else 2)
+    raise SystemExit({"snapshot": snapshot, "check": check}[cmd]())

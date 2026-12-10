@@ -46,6 +46,8 @@ def check(path: Path) -> list[str]:
 
 if __name__ == "__main__":
     sys.stdout.reconfigure(encoding="utf-8")
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip()); raise SystemExit(0)
     failed = 0
     for arg in sys.argv[1:]:
         probs = check(Path(arg))

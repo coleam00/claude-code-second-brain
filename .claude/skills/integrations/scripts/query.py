@@ -24,7 +24,7 @@ from shared import now  # noqa: E402
 def everything() -> str:
     t = now()
     parts = [
-        f"# Check-in data ({t:%A %b} {t.day}, {t:%H:%M} Central)",
+        f"# Check-in data ({t:%A %b} {t.day}, {t:%H:%M})",
         f"## Email (Gmail)\nUnread: {gmail.unread_count()}\n{gmail.format_emails(gmail.list_unread_email(72))}",
         f"## Calendar (Google Calendar, today + next 7 days)\n{calendar.format_events(calendar.upcoming_events(7))}",
         "## Tasks\n"

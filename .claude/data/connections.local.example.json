@@ -1,0 +1,10 @@
+{
+  "calendar": {
+    "backend": "live",
+    "calendar_id": "your-calendar-id@group.calendar.google.com"
+  },
+  "tasks": {
+    "backend": "live",
+    "project_gid": "1234567890123456"
+  }
+}

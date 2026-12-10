@@ -1,4 +1,7 @@
 {
+  "env": {
+    "DEMO_NOW": "2026-12-06"
+  },
   "hooks": {
     "SessionStart": [
       {
@@ -6,22 +9,22 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 .claude/hooks/session_start.py --part 1",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\" --part 1",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/session_start.py --part 2",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\" --part 2",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/session_start.py --part 3",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\" --part 3",
             "timeout": 15
           },
           {
             "type": "command",
-            "command": "python3 .claude/hooks/session_start.py --part 4",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_start.py\" --part 4",
             "timeout": 15
           }
         ]
@@ -32,7 +35,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 .claude/hooks/session_end.py",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_end.py\"",
             "timeout": 10
           }
         ]
@@ -43,7 +46,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 .claude/hooks/pre_compact.py",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/pre_compact.py\"",
             "timeout": 10
           }
         ]
@@ -55,7 +58,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 .claude/hooks/protect_files.py",
+            "command": "PY=python3; python3 -V >/dev/null 2>&1 || PY=python; $PY \"$CLAUDE_PROJECT_DIR/.claude/hooks/protect_files.py\"",
             "timeout": 5
           }
         ]

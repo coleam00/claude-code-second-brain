@@ -57,9 +57,10 @@ Every fact in the brain is one of two kinds (MEMORY.md, entity pages, how-I-work
 ## How it runs
 
 - **Hooks** (`.claude/settings.json`): `SessionStart` loads SOUL, USER, the whole Current State block, the rest of the index, core memories, the wiki index and today's log into every session. `SessionEnd` and `PreCompact` save a summary of the session to today's daily log. `PreToolUse` protects raw sources, SOUL.md and every `## Log`.
-- **Skills** (`.claude/skills/`): `check-in` (inbox, calendar, tasks, Slack), `email-draft`, `reflect` (promote the day into the pages), `llm-wiki` (ingest, query, lint), `memory-lint` (health check of the whole brain), `integrations` (the command line below). A skill keeps its own scripts in its folder.
+- **Skills** (`.claude/skills/`): `check-in` (inbox, calendar, tasks, Slack), `email-draft`, `reflect` (promote the day into the pages), `llm-wiki` (ingest, query, lint), `memory-lint` (health check of the whole brain), `integrations` (the command line below), `weekly-review` (one HTML page in `reviews/`: what changed, what's stale, what clashes), `create-second-brain-prd` (a build plan for someone's own second brain, modeled on this repo). A skill keeps its own scripts in its folder.
 - **Integrations** (`.claude/skills/integrations/scripts/query.py`): Gmail, Google Calendar, tasks and Slack behind one small command line. Skills never call an API directly.
-- **Scheduled** (`.claude/scripts/scheduled_checkin.py`, `scheduled_reflect.py`): the same skills run headless on a timer.
+- **Scheduled** (`.claude/scripts/scheduled_checkin.py`, `scheduled_reflect.py`): the same skills run headless on a timer. Routines (cloud scheduled tasks) run skills from this repo too, like `weekly-review` every Friday.
+- **Today's date**: `DEMO_NOW` in `.claude/settings.json` pins the clock to Sun 2026-12-06, the end of the week this demo's notes describe. `shared.now()` and every script use it. Treat that date as today.
 
 ## Commands
 
@@ -67,7 +68,7 @@ The working directory is always the repo root. Run each command on its own, exac
 
 - `query.py all` is for check-ins. For a quick question about one thing, use the narrow command (`gmail unread`, `gmail thread <id>`, `calendar upcoming`, `tasks`).
 - Never launch a web browser from the shell. To check an HTML page, read the file, or open it in the app's preview panel.
-- Never write absolute paths (`C:/Users/...`) into vault files or pages. Link notes vault-relative: `[[page]]`, a relative path, or `obsidian://open?vault=demo-second-brain&file=<path relative to the repo root>`.
+- Never write absolute paths (`C:/Users/...`) into vault files or pages. Link notes vault-relative: `[[page]]`, a relative path, or `obsidian://open?vault=<this folder's name>&file=<path relative to the repo root>`.
 
 ```bash
 python3 .claude/skills/integrations/scripts/query.py all                 # everything a check-in sees

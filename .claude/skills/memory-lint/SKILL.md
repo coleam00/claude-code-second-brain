@@ -24,7 +24,7 @@ Read the report and act on it:
 | Duplicate key | Two Current State lines for one subject. Keep the newer value, move the older line to `## Log` |
 | Undated state | Date it with the date of the evidence (check the daily logs), not today |
 | Similar keys | **Never merge automatically.** Show Cole both lines; they may be two different things |
-| Active item says it's finished | Retire it to `Memory/decisions/2026-Q4.md` |
+| Active item says it's finished | Retire it to `Memory/decisions/YYYY-QN.md` (the current quarter, e.g. `2026-Q4.md`) |
 | Untouched 30+ days | Ask Cole whether it's still true; don't re-date it without evidence |
 
 After fixing, run it again until there are no errors, and tell Cole what changed and what's waiting on him. A clean report is a one-line answer: say it's clean and stop.

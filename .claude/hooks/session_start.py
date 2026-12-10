@@ -102,7 +102,7 @@ def parts() -> dict[int, list[dict]]:
     current_state, rest_of_index = split_current_state(read(MEMORY / "MEMORY.md"))
     return {
         1: [
-            {"label": "Today", "body": f"{t:%A}, {t:%B} {t.day}, {t.year} ({t:%H:%M} Central). Cole's second brain context loads in 4 parts; this is part 1.", "priority": 0},
+            {"label": "Today", "body": f"{t:%A}, {t:%B} {t.day}, {t.year} ({t:%H:%M}). Cole's second brain context loads in 4 parts; this is part 1.", "priority": 0},
             {"label": "Soul", "body": strip_frontmatter(read(MEMORY / "SOUL.md")).strip(), "priority": 0},
             {"label": "Long-Term Memory: Current State", "body": current_state, "priority": 0},
         ],

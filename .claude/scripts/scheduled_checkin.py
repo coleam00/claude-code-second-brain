@@ -27,7 +27,7 @@ def main() -> int:
     claude = shutil.which("claude") or "claude"
     result = subprocess.run(
         [claude, "-p", PROMPT, "--permission-mode", "acceptEdits",
-         "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python3 .claude/scripts/*)"],
+         "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python3 .claude/scripts/*),Bash(python3 .claude/skills/*),Bash(python .claude/scripts/*),Bash(python .claude/skills/*)"],
         cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", timeout=900,
     )
     sys.stdout.reconfigure(encoding="utf-8")
@@ -36,4 +36,6 @@ def main() -> int:
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("-h", "--help"):
+        print(__doc__.strip()); raise SystemExit(0)
     raise SystemExit(main())

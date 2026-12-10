@@ -21,14 +21,16 @@ DATA = ROOT / ".claude" / "data"
 STATE = DATA / "state"
 FIXTURES = DATA / "fixtures"
 
-OWNER = "Cole"
-TZ_NAME = "America/Chicago"
+# Your timezone (IANA name). On Windows, `pip install tzdata` if ZoneInfo can't find it; it falls back to the
+# machine's local time.
+TZ_NAME = os.environ.get("SECOND_BRAIN_TZ", "America/Chicago")
 
 DAILY_LOG_HEADER = "# Daily Log: {date}\n\n"
 
 
 def now() -> datetime:
-    """Local time. For tests and rehearsals, DEMO_NOW pins the clock:
+    """Local time. DEMO_NOW pins the clock (the demo sets it in .claude/settings.json so its made-up week
+    looks current; delete it there when the brain is yours):
     DEMO_NOW=YYYY-MM-DDTHH:MM pins date and time; DEMO_NOW=YYYY-MM-DD pins only the date
     and keeps the real time of day."""
     try:
