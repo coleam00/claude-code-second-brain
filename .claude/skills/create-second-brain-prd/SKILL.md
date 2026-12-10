@@ -8,7 +8,7 @@ argument-hint: "[path-to-requirements] [output-path]"
 
 Turn what someone needs from a second brain into a phased plan a coding agent can build, one phase at a time.
 The plan follows the architecture of the repository this skill ships in
-([coleam00/demo-second-brain](https://github.com/coleam00/demo-second-brain)): a working second brain with made-up
+([coleam00/claude-code-second-brain](https://github.com/coleam00/claude-code-second-brain)): a working second brain with made-up
 data. Every phase points at the files in it that already do that job, so the build copies and adapts working code
 instead of inventing it.
 

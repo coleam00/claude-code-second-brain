@@ -1,7 +1,7 @@
 # Second Brain Architecture Reference
 
 The blueprint for the PRD. It describes the second brain in this repository
-([coleam00/demo-second-brain](https://github.com/coleam00/demo-second-brain)): one folder of markdown, plus hooks,
+([coleam00/claude-code-second-brain](https://github.com/coleam00/claude-code-second-brain)): one folder of markdown, plus hooks,
 skills and scripts under `.claude/`, run by Claude Code. No separate app, no database, standard-library Python only.
 Paths below are relative to the repo root; point each PRD phase at them as working examples to copy and adapt.
 
