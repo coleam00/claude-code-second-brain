@@ -23,12 +23,17 @@ PROMPT = (
     "questions. If nothing is new since the last check-in in today's log, log CHECKIN_OK and stop."
 )
 
+# Unattended, so least privilege (security review 2026-12-11): it may write notes (Memory/, Wiki/) and run only the
+# scripts this job needs. dontAsk denies anything else instead of prompting. Never acceptEdits here: that mode
+# approves edits to ANY file, code and settings included, while the run is reading outside data (calendar, tasks).
+ALLOWED = ",".join(['Read', 'Glob', 'Grep', 'Edit(Memory/**)', 'Write(Memory/**)', 'Edit(Wiki/**)', 'Write(Wiki/**)', 'Bash(python3 .claude/skills/integrations/scripts/query.py *)', 'Bash(python3 .claude/scripts/daily_log.py *)', 'Bash(python3 .claude/scripts/check_draft.py *)', 'Bash(python .claude/skills/integrations/scripts/query.py *)', 'Bash(python .claude/scripts/daily_log.py *)', 'Bash(python .claude/scripts/check_draft.py *)'])
+DENIED = "Read(.claude/data/secrets/**),Read(.claude/data/connections.local.json),Edit(.claude/**),Write(.claude/**),WebFetch,WebSearch"
+
 
 def main() -> int:
     claude = shutil.which("claude") or "claude"
     result = subprocess.run(
-        [claude, "-p", PROMPT, "--permission-mode", "acceptEdits",
-         "--allowedTools", "Read,Glob,Grep,Edit,Write,Bash(python3 .claude/scripts/*),Bash(python3 .claude/skills/*),Bash(python .claude/scripts/*),Bash(python .claude/skills/*)"],
+        [claude, "-p", PROMPT, "--permission-mode", "dontAsk", "--allowedTools", ALLOWED, "--disallowedTools", DENIED],
         cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8",
         env={**os.environ, "SECOND_BRAIN_NO_FLUSH": "1"},  # the run logs itself; no extra session summary
         timeout=900,

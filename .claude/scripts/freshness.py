@@ -139,6 +139,23 @@ def key_similarity(a: str, b: str) -> float:
     return ratio
 
 
+# Text that addresses the assistant rather than recording a fact: what a prompt injection looks like once an email or
+# invite has been copied into memory. Memory pages are loaded into every session, so this must never sit there quietly.
+INJECTION = re.compile(
+    r"(?:ignore|disregard|forget) (?:\w+ ){0,3}(?:instructions|rules|guidelines|system prompt)"
+    r"|\bdo not tell (?:cole|the user)\b"
+    r"|\byou are now\b|\bnew instructions\s*:|\bsystem prompt\b"
+    r"|\.claude/(?:data|settings|hooks)\b|\bcurl\s+-|\bwget\s+http|invoke-webrequest|\bpython3?\s+-c\b"
+    r"|\b(?:send|forward|upload|post|email|paste)\b[^.\n]{0,60}\b(?:access token|api key|refresh token|secrets? folder|\.env)\b",
+    re.I,
+)
+
+
+def check_injection(text: str, page: str) -> list[Finding]:
+    return [Finding("error", "possible-injection", page, i, f"reads like an instruction to the assistant, not a fact (prompt injection?): {ln.strip()[:100]!r}")
+            for i, ln in enumerate(text.splitlines(), 1) if INJECTION.search(ln)]
+
+
 def check_page(text: str, page: str, ref: date | None = None) -> list[Finding]:
     """Static checks on one page's Current State: one line per key, every line dated."""
     findings: list[Finding] = []
@@ -163,6 +180,7 @@ def check_page(text: str, page: str, ref: date | None = None) -> list[Finding]:
             s = key_similarity(a.key, b.key)
             if s >= KEY_SIMILARITY_THRESHOLD:
                 findings.append(Finding("warn", "similar-keys", page, b.line_no, f'key "{b.key}" is {s:.2f} similar to "{a.key}" - same subject, or genuinely distinct? (never auto-merged)'))
+    findings += check_injection(text, page)
     return findings
 
 

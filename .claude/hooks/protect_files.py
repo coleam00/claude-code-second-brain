@@ -3,6 +3,12 @@
 - Wiki/raw/**  : raw sources are immutable. Wiki pages get rewritten; the source never does.
 - Memory/SOUL.md : who the assistant is. Only Cole edits it.
 - ## Log sections are append-only, so an Edit that removes an existing Log line is refused.
+- The machinery: .claude/settings*.json, .claude/hooks/**, and the credentials in .claude/data/secrets/ and
+  connections.local.json. The agent never changes what it runs or what it is allowed to do; Cole edits these by hand.
+  (settings.json denies the same paths; this hook is the second lock, and it also covers unattended runs.)
+
+Paths compare case-insensitively (Windows and macOS file systems are), and a payload that can't be parsed is
+BLOCKED, not waved through: a guard that fails open is no guard.
 
 Exit code 2 blocks the tool call and the message goes back to the model.
 """
@@ -43,21 +49,30 @@ def main() -> int:
         try:
             payload = json.loads(re.sub(r'(?<!\\)\\(?!["\\])', r"\\\\", raw))
         except Exception:
-            return 0
+            print("Blocked: protect_files could not read this tool call, so it is refused (fail closed).", file=sys.stderr)
+            return 2
     except Exception:
-        return 0
+        print("Blocked: protect_files could not read this tool call, so it is refused (fail closed).", file=sys.stderr)
+        return 2
     tool = payload.get("tool_name", "")
     inp = payload.get("tool_input", {}) or {}
     target = rel(inp.get("file_path", "") or inp.get("notebook_path", ""))
     if not target:
         return 0
+    low = target.casefold()
+    machinery = (low in (".claude/settings.json", ".claude/settings.local.json", ".claude/data/connections.local.json")
+                 or low.startswith((".claude/hooks/", ".claude/data/secrets/")))
+    if machinery:
+        print(f"Blocked: {target} is the second brain's own machinery (settings, hooks or credentials). "
+              "The agent never edits these; ask Cole to change it by hand.", file=sys.stderr)
+        return 2
 
-    if target.startswith("Wiki/raw/") and tool in ("Edit", "MultiEdit") or (
-        target.startswith("Wiki/raw/") and tool == "Write" and (ROOT / target).exists()
+    if low.startswith("wiki/raw/") and tool in ("Edit", "MultiEdit") or (
+        low.startswith("wiki/raw/") and tool == "Write" and (ROOT / target).exists()
     ):
         print(f"Blocked: {target} is a raw source. Raw sources are immutable; update the wiki pages built on it instead.", file=sys.stderr)
         return 2
-    if target == "Memory/SOUL.md" and tool in ("Edit", "MultiEdit", "Write"):
+    if low == "memory/soul.md" and tool in ("Edit", "MultiEdit", "Write", "NotebookEdit"):
         print("Blocked: SOUL.md is edited by Cole only. Propose the change to him instead.", file=sys.stderr)
         return 2
 

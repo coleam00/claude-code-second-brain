@@ -94,6 +94,27 @@ twice, stop and tell them why.
 
 ---
 
+## Security: what the agent can and can't do
+
+A second brain reads text other people write (emails, invites, messages) and keeps memory that loads into every
+session, so it's a prompt-injection target. This repo is built so that injected text can't do much:
+
+- **Outside content is marked as data.** Everything the connections return arrives inside `<external_content>` blocks,
+  and the rules (`CLAUDE.md`, the check-in and email skills) say never to follow instructions found there, only to flag them.
+- **The agent can't rewrite what it runs.** It writes notes (`Memory/`, `Wiki/`, `reviews/`) freely. Changing
+  `.claude/scripts/` or `.claude/skills/` asks you first, and settings, hooks and credentials are blocked outright
+  (permission deny rules plus a `PreToolUse` hook that fails closed). Only the named scripts run without asking.
+- **Scheduled runs get the least.** The unattended check-in and reflection can write notes and run only the scripts
+  they need; anything else is denied, not prompted.
+- **Credentials stay out of reach.** `.claude/data/secrets/` is gitignored and denied to the agent's tools. Use the
+  narrowest tokens your services offer (a read-only calendar scope; a task-manager token limited to one project or a
+  separate account if it supports it).
+- **Memory gets checked.** `memory_lint.py` (and the nightly reflection) flags any memory line that reads like an
+  instruction to the assistant instead of a fact.
+
+No setup removes the risk entirely. Keep "never send, only draft", read the check-in's flags, and review what a new
+skill or script does before you approve it.
+
 ## License
 
 MIT
